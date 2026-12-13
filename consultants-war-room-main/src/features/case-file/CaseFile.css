@@ -1,0 +1,251 @@
+
+.case-file-page {
+  min-height: 100vh;
+  background: #F5F6F1;
+}
+
+.case-file-container {
+  width: min(1180px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 30px 0 38px;
+  color: #193B2D;
+}
+
+.case-file-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 23px;
+}
+
+.case-file-eyebrow,
+.case-file-section-label {
+  display: block;
+  color: #72977E;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.case-file-header h1 {
+  margin: 0 0 8px;
+  color: #173E2D;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.8px;
+}
+
+.case-file-header p {
+  max-width: 680px;
+  margin: 0;
+  color: #69796F;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.case-file-confidential {
+  padding: 9px 13px;
+  border: 1px solid #D3DFD5;
+  border-radius: 6px;
+  background: #EDF3ED;
+  color: #52745D;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.case-file-profile,
+.case-file-situation,
+.case-file-performance {
+  margin-bottom: 15px;
+  padding: 21px 24px;
+  border: 1px solid #E0E7E2;
+  border-radius: 11px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 13px rgba(27, 58, 45, 0.025);
+}
+
+.case-file-profile-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.case-file-profile-content h2,
+.case-file-situation h2,
+.case-file-performance h2 {
+  margin: 0 0 7px;
+  color: #214B36;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.case-file-profile-content p {
+  margin: 0;
+  color: #718075;
+  font-size: 13px;
+}
+
+.case-file-profile-stats {
+  display: flex;
+  gap: 38px;
+}
+
+.case-file-profile-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.case-file-profile-stats strong {
+  color: #236448;
+  font-size: 25px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-file-profile-stats span {
+  color: #829086;
+  font-size: 11px;
+}
+
+.case-file-situation {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(130, 166, 137, 0.1), transparent 48%),
+    #FFFFFF;
+}
+
+.case-file-situation p {
+  max-width: 1000px;
+  margin: 0;
+  color: #53685E;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.case-file-performance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.case-file-performance-heading h2 {
+  margin: 0;
+}
+
+.case-file-performance-heading span {
+  color: #829086;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.case-file-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.case-file-metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 125px;
+  padding: 14px;
+  border: 1px solid #E2E9E3;
+  border-radius: 9px;
+  background: #F7F9F6;
+}
+
+.case-file-metric-label {
+  color: #6D7E74;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.case-file-metric strong {
+  margin: 12px 0 6px;
+  color: #174B38;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.case-file-metric-detail,
+.case-file-previous {
+  color: #77867E;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.case-file-previous {
+  margin-top: 5px;
+}
+
+.case-file-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 7px 2px 0;
+}
+
+.case-file-footer p {
+  max-width: 680px;
+  margin: 0;
+  color: #69796F;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .case-file-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .case-file-container {
+    width: min(100% - 32px, 520px);
+    padding: 22px 0 30px;
+  }
+
+  .case-file-header,
+  .case-file-profile-content,
+  .case-file-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .case-file-profile-stats {
+    gap: 30px;
+  }
+
+  .case-file-profile,
+  .case-file-situation,
+  .case-file-performance {
+    padding: 18px;
+  }
+
+  .case-file-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-file-footer {
+    gap: 15px;
+  }
+
+  .case-file-footer button {
+    width: 100%;
+  }
+}

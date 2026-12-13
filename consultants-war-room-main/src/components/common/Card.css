@@ -1,0 +1,112 @@
+
+.app-card {
+  width: 100%;
+  min-width: 0;
+  padding: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E3E9E3;
+  border-radius: 13px;
+  box-shadow: 0 3px 14px rgba(25, 55, 40, 0.035);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.app-card-header {
+  margin-bottom: 22px;
+}
+
+.app-card-title {
+  margin: 0;
+  color: #1D382C;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.35px;
+}
+
+.app-card-subtitle {
+  margin-top: 7px;
+  color: #78877D;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.app-card-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Highlighted card */
+
+.app-card--highlight {
+  background: #F2F6F1;
+  border-color: #D7E3D7;
+  box-shadow: 0 3px 12px rgba(25, 55, 40, 0.025);
+}
+
+/* Dark green feature card */
+
+.app-card--dark {
+  background: #174B38;
+  border-color: #174B38;
+  color: #FFFFFF;
+  box-shadow: 0 5px 18px rgba(23, 75, 56, 0.12);
+}
+
+.app-card--dark .app-card-title {
+  color: #FFFFFF;
+}
+
+.app-card--dark .app-card-subtitle {
+  color: #D2E2D7;
+}
+
+/* Interactive card */
+
+.app-card--interactive {
+  cursor: pointer;
+}
+
+.app-card--interactive:hover {
+  border-color: #9EB6A3;
+  box-shadow: 0 9px 24px rgba(25, 55, 40, 0.08);
+  transform: translateY(-2px);
+}
+
+.app-card--interactive:active {
+  transform: translateY(0);
+}
+
+.app-card--interactive:focus-within {
+  border-color: #8BAE96;
+  box-shadow: 0 0 0 3px rgba(139, 174, 150, 0.15);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .app-card {
+    padding: 20px;
+    border-radius: 11px;
+  }
+
+  .app-card-header {
+    margin-bottom: 18px;
+  }
+
+  .app-card-title {
+    font-size: 17px;
+  }
+
+  .app-card-subtitle {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+
+.page-layout {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background, #F5F6F3);
+  color: var(--color-text, #26352F);
+  overflow-x: hidden;
+}
+
+.page-layout-content {
+  width: 100%;
+  flex: 1;
+  margin: 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Prevent horizontal overflow on smaller screens */
+@media (max-width: 600px) {
+  .page-layout-content {
+    width: 100%;
+  }
+}

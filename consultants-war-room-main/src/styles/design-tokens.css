@@ -1,0 +1,73 @@
+
+:root {
+  /* BRAND */
+  --color-primary: #075B42;
+  --color-primary-dark: #03452F;
+  --color-primary-light: #14845F;
+  --color-sage: #75B89A;
+
+  /* TEXT */
+  --color-heading: #152A23;
+  --color-text: #45574F;
+  --color-text-muted: #829087;
+
+  /* SURFACES */
+  --color-background: #F5F6F3;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EDF2EE;
+
+  /* ACCENTS */
+  --color-accent: #C49A55;
+  --color-accent-light: #F6EEDC;
+
+  /* STATUS */
+  --color-success: #277A50;
+  --color-warning: #B17B2D;
+  --color-danger: #B74747;
+  --color-info: #426F91;
+
+  /* BORDERS */
+  --color-border: #E2E8E2;
+
+  /* SHADOWS */
+  --shadow-card: 0 4px 20px rgba(20, 50, 37, 0.05);
+  --shadow-elevated: 0 12px 36px rgba(20, 50, 37, 0.10);
+
+  /* TYPOGRAPHY */
+  --font-primary: "Inter", "Segoe UI", Arial, sans-serif;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 19px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+  --font-size-display: clamp(42px, 5vw, 72px);
+
+  /* SPACING */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* RADIUS */
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* LAYOUT */
+  --page-max-width: 1600px;
+  --content-max-width: 1280px;
+  --sidebar-width: 250px;
+
+  /* TRANSITIONS */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}

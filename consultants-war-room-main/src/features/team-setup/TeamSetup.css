@@ -1,0 +1,696 @@
+
+/* PAGE FOUNDATION */
+
+.team-setup-page {
+  position: relative;
+  overflow: hidden;
+  background: #F7F6F1;
+  min-height: 100vh;
+}
+
+.team-setup-layout {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 100px, 1450px);
+  min-height: calc(100vh - 80px);
+  margin: 0 auto;
+  padding: clamp(45px, 5vw, 75px) 0;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(45px, 7vw, 105px);
+}
+
+/* LEFT PANEL */
+
+.team-intro-panel {
+  position: relative;
+  min-height: 590px;
+  padding: clamp(30px, 3.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #FFFFFF;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(108, 172, 132, 0.4), transparent 48%),
+    linear-gradient(145deg, #0D6248 0%, #08432F 58%, #063725 100%);
+  box-shadow: 0 25px 65px rgba(12, 62, 43, 0.14);
+}
+
+.team-intro-panel::after {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  right: -190px;
+  bottom: -180px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.035),
+    0 0 0 75px rgba(255, 255, 255, 0.025);
+  pointer-events: none;
+}
+
+.team-intro-label,
+.team-intro-bottom,
+.team-visual {
+  position: relative;
+  z-index: 1;
+}
+
+.team-intro-label {
+  color: #B9D8C6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.team-intro-copy {
+  margin: 65px 0 45px;
+}
+
+.team-intro-copy h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(39px, 4.1vw, 62px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: #FFFFFF;
+}
+
+.team-intro-copy h1 em {
+  color: #B5D6C0;
+  font-weight: 400;
+}
+
+.team-intro-copy p {
+  max-width: 390px;
+  margin-top: 24px;
+  color: #D3E4D8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* TEAM VISUAL */
+
+.team-visual {
+  padding: 23px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(8px);
+}
+
+.team-visual-heading,
+.team-visual-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-visual-heading {
+  margin-bottom: 17px;
+  color: #B9D8C6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.team-visual-members {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-visual-member {
+  min-height: 43px;
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.visual-member-number {
+  color: #A6CDB5;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.visual-member-name {
+  color: #FFFFFF;
+  font-size: 12px;
+}
+
+.visual-member-status {
+  color: #B7D7C2;
+  font-size: 10px;
+}
+
+.team-visual-footer {
+  padding-top: 16px;
+  margin-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  color: #C7DED0;
+  font-size: 10px;
+}
+
+.team-intro-bottom {
+  display: flex;
+  gap: 12px;
+  color: #B9D8C6;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+/* RIGHT FORM SECTION */
+
+.team-form-section {
+  width: 100%;
+  max-width: 680px;
+  justify-self: center;
+}
+
+.team-form-heading {
+  margin-bottom: 27px;
+}
+
+.form-eyebrow {
+  color: #47745C;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+
+.team-form-heading h2 {
+  margin-top: 13px;
+  color: #073D2B;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(37px, 3.6vw, 50px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+}
+
+.team-form-heading p {
+  margin-top: 9px;
+  color: #718077;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* FORM CARD */
+
+.team-form {
+  width: 100%;
+  padding: clamp(27px, 3vw, 42px);
+  background: #FFFFFF;
+  border: 1px solid #E4E9E2;
+  border-radius: 17px;
+  box-shadow: 0 20px 55px rgba(25, 55, 39, 0.065);
+}
+
+.form-field-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.form-field-heading label {
+  display: block;
+  color: #193B2D;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.form-field-heading > span {
+  color: #9AA69D;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.team-name-input,
+.team-member-row input {
+  width: 100%;
+  min-width: 0;
+  height: 53px;
+  padding: 0 15px;
+  background: #FBFCFA;
+  border: 1px solid #DEE6DE;
+  border-radius: 8px;
+  color: #193B2D;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.team-name-input {
+  margin-top: 15px;
+}
+
+.team-name-input::placeholder,
+.team-member-row input::placeholder {
+  color: #A3ADA5;
+}
+
+.team-name-input:focus,
+.team-member-row input:focus {
+  background: #FFFFFF;
+  border-color: #52866A;
+  box-shadow: 0 0 0 3px rgba(71, 125, 96, 0.1);
+}
+
+.team-character-count {
+  margin-top: 8px;
+  text-align: right;
+  color: #9AA69D;
+  font-size: 10px;
+}
+
+.form-section-divider {
+  height: 1px;
+  margin: 25px 0;
+  background: #E9EDE8;
+}
+
+/* MEMBERS */
+
+.member-field-heading {
+  margin-bottom: 19px;
+}
+
+.member-field-heading p {
+  margin-top: 5px;
+  color: #89958C;
+  font-size: 12px;
+}
+
+.member-counter {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #8A9B90;
+}
+
+.member-counter strong {
+  color: #075B42;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.member-counter span {
+  font-size: 13px;
+}
+
+.team-member-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.team-member-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 55px;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-member-index {
+  color: #648370;
+  font-family: Georgia, serif;
+  font-size: 12px;
+}
+
+.team-member-row input {
+  height: 48px;
+}
+
+.remove-member {
+  border: 0;
+  background: transparent;
+  color: #A06D65;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-member:hover {
+  color: #B33D32;
+}
+
+/* ADD MEMBER */
+
+.add-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 16px 0 0 39px;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #276B4A;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.add-member > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #9CB6A2;
+  border-radius: 50%;
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.add-member:hover {
+  color: #06452F;
+}
+
+/* ERROR AND SUBMISSION */
+
+.team-form-error {
+  margin-top: 18px;
+  padding: 12px 14px;
+  border: 1px solid #F0D6D2;
+  border-radius: 8px;
+  background: #F9EDEC;
+  color: #A43F37;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.action-divider {
+  margin: 25px 0 20px;
+}
+
+.team-submit-button {
+  width: 100%;
+  min-height: 55px;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  border: 1px solid #075B42;
+  border-radius: 9px;
+  background: #075B42;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.team-submit-button:hover {
+  background: #06452F;
+  transform: translateY(-1px);
+}
+
+.team-submit-button span {
+  font-size: 18px;
+}
+
+.team-back-button {
+  display: block;
+  margin: 13px auto 0;
+  padding: 8px 15px;
+  border: none;
+  background: transparent;
+  color: #587364;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.team-back-button:hover {
+  color: #075B42;
+}
+
+.team-form-note {
+  margin-top: 17px;
+  text-align: center;
+  color: #9AA69D;
+  font-size: 10px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .team-setup-layout {
+    width: min(100% - 55px, 800px);
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 45px 0 65px;
+  }
+
+  .team-intro-panel {
+    min-height: 420px;
+  }
+
+  .team-intro-copy {
+    margin: 40px 0;
+  }
+
+  .team-intro-copy h1 {
+    font-size: 51px;
+  }
+
+  .team-form-section {
+    max-width: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .team-setup-layout {
+    width: calc(100% - 28px);
+    gap: 30px;
+    padding: 24px 0 45px;
+  }
+
+  .team-intro-panel {
+    min-height: 380px;
+    padding: 25px 22px;
+    border-radius: 15px;
+  }
+
+  .team-intro-copy {
+    margin: 42px 0 28px;
+  }
+
+  .team-intro-copy h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .team-intro-copy p {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+
+  .team-visual {
+    padding: 16px;
+  }
+
+  .team-visual-member {
+    min-height: 37px;
+  }
+
+  .team-intro-bottom {
+    margin-top: 25px;
+    font-size: 9px;
+  }
+
+  .team-form-heading {
+    margin-bottom: 20px;
+  }
+
+  .team-form-heading h2 {
+    font-size: 39px;
+  }
+
+  .team-form {
+    padding: 25px 18px;
+    border-radius: 13px;
+  }
+
+  .team-member-row {
+    grid-template-columns: 23px minmax(0, 1fr) 48px;
+    gap: 6px;
+  }
+
+  .team-member-row input {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .remove-member {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-name-input,
+  .team-member-row input,
+  .team-submit-button {
+    transition: none;
+  }
+}
+
+
+/* ==================================
+   TEAM SETUP — FINAL VISUAL REFINEMENT
+   ================================== */
+
+/* Remove unnecessary micro-copy */
+
+.team-intro-label,
+.team-intro-bottom,
+.team-form-note {
+  display: none;
+}
+
+/* Give the team preview more visual weight */
+
+.team-visual {
+  padding: 25px;
+  margin-top: 15px;
+}
+
+.team-visual-heading {
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  margin-bottom: 20px;
+}
+
+.team-visual-member {
+  min-height: 49px;
+  gap: 14px;
+}
+
+.visual-member-number {
+  font-size: 14px;
+}
+
+.visual-member-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.visual-member-status {
+  font-size: 12px;
+}
+
+/* Improve preview footer readability */
+
+.team-visual-footer {
+  font-size: 12px;
+  padding-top: 18px;
+}
+
+/* Remove unnecessary form step indicator */
+
+.form-field-heading > span {
+  display: none;
+}
+
+/* Improve character counter */
+
+.team-character-count {
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+/* Improve secondary text readability */
+
+.team-form-heading p,
+.member-field-heading p,
+.team-intro-copy p {
+  font-size: 15px;
+}
+
+/* Remove unnecessary divider lines */
+
+.form-section-divider {
+  display: none;
+}
+
+/* Give sections proper breathing room */
+
+.member-field-heading {
+  margin-top: 32px;
+  margin-bottom: 22px;
+}
+
+.action-divider {
+  display: none;
+}
+
+/* Better spacing around add member */
+
+.add-member {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+/* Improve form action spacing */
+
+.team-submit-button {
+  margin-top: 30px;
+  min-height: 59px;
+  font-size: 15px;
+}
+
+.team-back-button {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 600px) {
+  .team-visual {
+    padding: 18px;
+  }
+
+  .team-visual-heading {
+    font-size: 11px;
+  }
+
+  .team-visual-member {
+    min-height: 44px;
+  }
+
+  .visual-member-number,
+  .visual-member-name {
+    font-size: 12px;
+  }
+
+  .visual-member-status {
+    font-size: 11px;
+  }
+
+  .team-visual-footer {
+    font-size: 11px;
+  }
+
+  .team-form-heading p,
+  .member-field-heading p {
+    font-size: 13px;
+  }
+}
