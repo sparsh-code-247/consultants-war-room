@@ -5,40 +5,39 @@ import {
   getParetoCase,
 } from "./paretoConfig";
 
+
 export const activityConfig = {
   id: "pareto",
   title: "Pareto Analysis",
   maxScore: PARETO_MAX_SCORE,
 
-  getProgress(answers = {}, scenarioId) {
+  getProgress(answers = {}, scenarioId = "growthTrap", stage) {
     const scenario = getParetoCase(scenarioId);
 
     if (!scenario) {
-      return {
-        completed: 0,
-        total: 14,
-        percentage: 0,
-        isComplete: false,
-      };
+      return { completed: false, answered: 0, total: 0 };
     }
 
     const ranks = answers.ranks || {};
     const cumulative = answers.cumulative || {};
 
-    // Count only the six categories belonging to this case.
-    const rankingCompleted = scenario.items.filter((item) => {
-      const value = ranks[item.id];
+    const validRanks = scenario.items
+      .map((item) => ranks[item.id])
+      .filter(
+        (value) =>
+          value !== undefined &&
+          value !== "" &&
+          Number.isInteger(Number(value)) &&
+          Number(value) >= 1 &&
+          Number(value) <= 6
+      )
+      .map(Number);
 
-      return (
-        value !== undefined &&
-        value !== "" &&
-        Number.isInteger(Number(value)) &&
-        Number(value) >= 1 &&
-        Number(value) <= 6
-      );
-    }).length;
+    const rankingComplete =
+      validRanks.length === scenario.items.length &&
+      new Set(validRanks).size === scenario.items.length;
 
-    const cumulativeCompleted = scenario.items.filter((item) => {
+    const cumulativeCount = scenario.items.filter((item) => {
       const value = cumulative[item.id];
 
       return (
@@ -50,15 +49,20 @@ export const activityConfig = {
       );
     }).length;
 
-    const priorityCompleted =
+    const practicalAnswered = validRanks.length + cumulativeCount;
+
+    const practicalComplete =
+      rankingComplete &&
+      cumulativeCount === scenario.items.length;
+
+    const hasPriority =
       answers.priorityAnswer !== undefined &&
       answers.priorityAnswer !== "" &&
       Number.isInteger(Number(answers.priorityAnswer)) &&
       Number(answers.priorityAnswer) >= 0 &&
-      Number(answers.priorityAnswer) <
-        scenario.priorityOptions.length;
+      Number(answers.priorityAnswer) < scenario.priorityOptions.length;
 
-    const interpretationCompleted =
+    const hasInterpretation =
       answers.interpretationAnswer !== undefined &&
       answers.interpretationAnswer !== "" &&
       Number.isInteger(Number(answers.interpretationAnswer)) &&
@@ -66,23 +70,33 @@ export const activityConfig = {
       Number(answers.interpretationAnswer) <
         scenario.interpretationOptions.length;
 
-    const completed =
-      rankingCompleted +
-      cumulativeCompleted +
-      Number(priorityCompleted) +
-      Number(interpretationCompleted);
+    const questionsAnswered =
+      Number(hasPriority) + Number(hasInterpretation);
 
-    const total = 14;
+    const questionsComplete = hasPriority && hasInterpretation;
+
+    if (stage === "practical") {
+      return {
+        completed: practicalComplete,
+        answered: practicalAnswered,
+        total: scenario.items.length * 2,
+      };
+    }
+
+    if (stage === "questions") {
+      return {
+        completed: questionsComplete,
+        answered: questionsAnswered,
+        total: 2,
+      };
+    }
 
     return {
-      completed,
-      total,
-      percentage: Math.round((completed / total) * 100),
-      isComplete: completed === total,
+      completed: practicalComplete && questionsComplete,
+      answered: practicalAnswered + questionsAnswered,
+      total: scenario.items.length * 2 + 2,
     };
   },
 
   getScenario: getParetoCase,
 };
-
-export default ParetoActivity;

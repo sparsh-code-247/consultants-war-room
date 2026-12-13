@@ -8,10 +8,57 @@ import { getActiveScenarioId } from "../../utils/scenario/getActiveScenario";
 import { scoreFrameworkActivity } from "../../utils/scoring/frameworkScoring";
 import "./FrameworkActivities.css";
 import {
-  READINESS_DIMENSIONS,
-  READINESS_STATUSES,
-  getChangeReadinessCase,
+  activityConfig as meceProgressConfig,
+} from "./mece/meceConfig";
+
+import {
+  activityConfig as fishboneProgressConfig,
+} from "./fishbone/fishboneConfig";
+
+import {
+  activityConfig as paretoProgressConfig,
+} from "./pareto";
+
+import {
+  activityConfig as ansoffProgressConfig,
+} from "./ansoff/ansoffConfig";
+
+import {
+  activityConfig as bmcProgressConfig,
+} from "./bmc/bmcConfig";
+
+import {
+  activityConfig as pdcaProgressConfig,
+} from "./pdca/pdcaConfig";
+
+import {
+  activityConfig as raciProgressConfig,
+} from "./raci/raciConfig";
+
+import {
+  activityConfig as valueDriverTreeProgressConfig,
+} from "./value-driver-tree/valueDriverTreeConfig";
+
+import {
+  activityConfig as scqaProgressConfig,
+} from "./scqa/scqaConfig";
+
+import {
+  activityConfig as changeReadinessProgressConfig,
 } from "./change-readiness/changeReadinessConfig";
+
+const ACTIVITY_CONFIGS = {
+  mece: meceProgressConfig,
+  fishbone: fishboneProgressConfig,
+  pareto: paretoProgressConfig,
+  ansoff: ansoffProgressConfig,
+  bmc: bmcProgressConfig,
+  pdca: pdcaProgressConfig,
+  raci: raciProgressConfig,
+  valueDriverTree: valueDriverTreeProgressConfig,
+  scqa: scqaProgressConfig,
+  changeReadiness: changeReadinessProgressConfig,
+};
 
 import MECEActivity from "./mece/MECEActivity";
 import FishboneActivity from "./fishbone/FishboneActivity";
@@ -50,6 +97,7 @@ function FrameworkActivities() {
     .filter(Boolean);
 
   const [activeFrameworkIndex, setActiveFrameworkIndex] = useState(0);
+  const [validationError, setValidationError] = useState("");
 
   const currentFramework = frameworks[activeFrameworkIndex];
   const currentFrameworkId = currentFramework?.id;
@@ -65,6 +113,19 @@ function FrameworkActivities() {
     currentActivityState.practicalSubmitted === true;
 
   const currentStage = practicalSubmitted ? "questions" : "practical";
+  const scenarioId = getActiveScenarioId(gameState);
+
+const currentProgressConfig = ACTIVITY_CONFIGS[currentFrameworkId];
+
+const currentProgress = currentProgressConfig?.getProgress
+  ? currentProgressConfig.getProgress(
+      savedAnswers,
+      scenarioId,
+      currentStage
+    )
+  : null;
+
+const stageIsComplete = currentProgress?.completed === true;
 
   const isLocked = isSubmitted || timerData.isExpired;
 
@@ -84,18 +145,20 @@ function FrameworkActivities() {
     : null;
 
   function saveAnswers(partialAnswers) {
-    if (!currentFrameworkId || isLocked) {
-      return;
-    }
-
-    dispatch({
-      type: "SAVE_ACTIVITY_ANSWERS",
-      payload: {
-        frameworkId: currentFrameworkId,
-        answers: partialAnswers,
-      },
-    });
+  if (!currentFrameworkId || isLocked) {
+    return;
   }
+
+  setValidationError("");
+
+  dispatch({
+    type: "SAVE_ACTIVITY_ANSWERS",
+    payload: {
+      frameworkId: currentFrameworkId,
+      answers: partialAnswers,
+    },
+  });
+}
 
   function submitPracticalActivity() {
   if (
@@ -106,20 +169,23 @@ function FrameworkActivities() {
     return;
   }
 
-  // Change Readiness requires all six classifications.
-  if (currentFrameworkId === "changeReadiness") {
-    const classifications = savedAnswers.classifications || {};
-    const validStatuses = READINESS_STATUSES.map(
-      (status) => status.id
+  if (!currentProgressConfig?.getProgress) {
+    setValidationError(
+      "Progress validation is unavailable for this framework."
     );
-
-    const allClassified = READINESS_DIMENSIONS.every(
-      (dimension) =>
-        validStatuses.includes(classifications[dimension.id])
-    );
-
-    if (!allClassified) return;
+    return;
   }
+
+  if (!stageIsComplete) {
+    setValidationError(
+      `Complete all required practical responses before submitting. Progress: ${
+        currentProgress?.answered ?? 0
+      } / ${currentProgress?.total ?? 0}.`
+    );
+    return;
+  }
+
+  setValidationError("");
 
   dispatch({
     type: "SUBMIT_ACTIVITY_STAGE",
@@ -139,41 +205,23 @@ function FrameworkActivities() {
     return;
   }
 
-  const scenarioId = getActiveScenarioId(gameState);
-
-  // Change Readiness requires two valid gaps
-  // and one valid intervention for each gap.
-  if (currentFrameworkId === "changeReadiness") {
-    const scenario = getChangeReadinessCase(scenarioId);
-
-    const priorityGaps = Array.isArray(savedAnswers.priorityGaps)
-      ? savedAnswers.priorityGaps
-      : [];
-
-    const interventions = savedAnswers.interventions || {};
-
-    const validDimensionIds = READINESS_DIMENSIONS.map(
-      (dimension) => dimension.id
+  if (!currentProgressConfig?.getProgress) {
+    setValidationError(
+      "Progress validation is unavailable for this framework."
     );
-
-    const validGaps =
-      priorityGaps.length === 2 &&
-      new Set(priorityGaps).size === 2 &&
-      priorityGaps.every((id) =>
-        validDimensionIds.includes(id)
-      );
-
-    const validInterventions =
-      scenario &&
-      validGaps &&
-      priorityGaps.every((gapId) =>
-        scenario.interventionOptions.some(
-          (option) => option.id === interventions[gapId]
-        )
-      );
-
-    if (!validInterventions) return;
+    return;
   }
+
+  if (!stageIsComplete) {
+    setValidationError(
+      `Complete all required questions before submitting. Progress: ${
+        currentProgress?.answered ?? 0
+      } / ${currentProgress?.total ?? 0}.`
+    );
+    return;
+  }
+
+  setValidationError("");
 
   const score = scoreFrameworkActivity(
     currentFrameworkId,
@@ -201,7 +249,8 @@ function FrameworkActivities() {
     if (!currentFrameworkComplete && index > activeFrameworkIndex) {
       return;
     }
-
+    
+    setValidationError("");
     setActiveFrameworkIndex(index);
   }
 
@@ -403,6 +452,20 @@ function FrameworkActivities() {
               stage={currentStage}
               onSaveAnswers={saveAnswers}
             />
+            {currentProgress && (
+  <div className="fa-progress-card">
+    <span>Current stage progress</span>
+    <strong>
+      {currentProgress.answered} / {currentProgress.total}
+    </strong>
+  </div>
+)}
+
+{validationError && (
+  <p className="fa-validation-error" role="alert">
+    {validationError}
+  </p>
+)}
           </div>
 
           <div className="fa-stage-controls">

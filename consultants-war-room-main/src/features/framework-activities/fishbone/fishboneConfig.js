@@ -317,3 +317,53 @@ export function getFishboneProgress(answers = {}, scenario) {
       justification === 1,
   };
 }
+
+
+export const activityConfig = {
+  id: "fishbone",
+  title: "Fishbone Analysis",
+  maxScore: FISHBONE_MAX_SCORE,
+
+  getProgress(answers = {}, scenarioId = "growthTrap", stage) {
+    const scenario = getFishboneCase(scenarioId);
+
+    if (!scenario) {
+      return { completed: false, answered: 0, total: 0 };
+    }
+
+    const progress = getFishboneProgress(answers, scenario);
+
+    const practicalComplete =
+      progress.classification === scenario.cards.length &&
+      progress.priority === 2;
+
+    const questionsComplete = progress.justification === 1;
+
+    if (stage === "practical") {
+      return {
+        completed: practicalComplete,
+        answered: progress.classification + progress.priority,
+        total: scenario.cards.length + 2,
+      };
+    }
+
+    if (stage === "questions") {
+      return {
+        completed: questionsComplete,
+        answered: progress.justification,
+        total: 1,
+      };
+    }
+
+    return {
+      completed: practicalComplete && questionsComplete,
+      answered:
+        progress.classification +
+        progress.priority +
+        progress.justification,
+      total: scenario.cards.length + 3,
+    };
+  },
+
+  getScenario: getFishboneCase,
+};

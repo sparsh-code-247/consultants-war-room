@@ -175,42 +175,71 @@ export function getAnsoffCase(scenarioId) {
   };
 }
 
+
 export const activityConfig = {
   id: "ansoff",
   title: "Ansoff Matrix",
   maxScore: ANSOFF_MAX_SCORE,
 
-  getProgress(answers = {}) {
-    const scenarioId = answers.scenarioId;
+  getProgress(answers = {}, scenarioId = "growthTrap", stage) {
     const scenario = getAnsoffCase(scenarioId);
 
     if (!scenario) {
-      return {
-        completed: 0,
-        total: 8,
-        percentage: 0,
-        isComplete: false,
-      };
+      return { completed: false, answered: 0, total: 0 };
     }
 
     const matches = answers.quadrantMatches || {};
     const risks = answers.riskRanking || {};
 
+    const validQuadrants = ANSOFF_QUADRANTS.map(
+      (quadrant) => quadrant.id
+    );
+
+    const validRiskValues = ANSOFF_RISK_LEVELS.map(
+      (level) => level.value
+    );
+
     const completedMatches = scenario.initiatives.filter(
-      (item) => matches[item.id]
+      (item) => validQuadrants.includes(matches[item.id])
     ).length;
 
-    const completedRisks = ANSOFF_QUADRANTS.filter(
-      (item) => risks[item.id]
-    ).length;
+    const validRiskRankings = ANSOFF_QUADRANTS
+      .map((quadrant) => risks[quadrant.id])
+      .filter((value) => validRiskValues.includes(String(value)));
 
-    const completed = completedMatches + completedRisks;
+    const uniqueRiskRankings = new Set(
+      validRiskRankings.map(String)
+    );
+
+    const riskAnswered = validRiskRankings.length;
+
+    const practicalComplete =
+      completedMatches === scenario.initiatives.length;
+
+    const questionsComplete =
+      riskAnswered === ANSOFF_QUADRANTS.length &&
+      uniqueRiskRankings.size === ANSOFF_QUADRANTS.length;
+
+    if (stage === "practical") {
+      return {
+        completed: practicalComplete,
+        answered: completedMatches,
+        total: scenario.initiatives.length,
+      };
+    }
+
+    if (stage === "questions") {
+      return {
+        completed: questionsComplete,
+        answered: riskAnswered,
+        total: ANSOFF_QUADRANTS.length,
+      };
+    }
 
     return {
-      completed,
-      total: 8,
-      percentage: Math.round((completed / 8) * 100),
-      isComplete: completed === 8,
+      completed: practicalComplete && questionsComplete,
+      answered: completedMatches + riskAnswered,
+      total: scenario.initiatives.length + ANSOFF_QUADRANTS.length,
     };
   },
 };

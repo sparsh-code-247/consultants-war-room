@@ -317,17 +317,27 @@ export function getChangeReadinessCase(scenarioId) {
   return CHANGE_READINESS_CASES[scenarioId] || null;
 }
 
+
 export const activityConfig = {
-  id: "CHANGE_READINESS",
+  id: "changeReadiness",
   title: "Change Readiness",
   maxScore: CHANGE_READINESS_MAX_SCORE,
 
-  getProgress(answers = {}) {
-    const classifications = answers.classifications || {};
-    const validStatuses = READINESS_STATUSES.map((status) => status.id);
+  getProgress(answers = {}, scenarioId = "growthTrap", stage) {
+    const scenario = getChangeReadinessCase(scenarioId);
 
-    const classified = READINESS_DIMENSIONS.filter((dimension) =>
-      validStatuses.includes(classifications[dimension.id])
+    if (!scenario) {
+      return { completed: false, answered: 0, total: 0 };
+    }
+
+    const classifications = answers.classifications || {};
+    const validStatuses = READINESS_STATUSES.map(
+      (status) => status.id
+    );
+
+    const classified = READINESS_DIMENSIONS.filter(
+      (dimension) =>
+        validStatuses.includes(classifications[dimension.id])
     ).length;
 
     const selectedGaps = Array.isArray(answers.priorityGaps)
@@ -335,22 +345,48 @@ export const activityConfig = {
       : [];
 
     const validGaps = selectedGaps.filter((id) =>
-      READINESS_DIMENSIONS.some((dimension) => dimension.id === id)
+      READINESS_DIMENSIONS.some(
+        (dimension) => dimension.id === id
+      )
     );
 
+    const uniqueGaps = new Set(validGaps);
+
     const interventions = answers.interventions || {};
-    const interventionCount = validGaps.filter((id) =>
-      typeof interventions[id] === "string" && interventions[id].length > 0
+
+    const interventionCount = [...uniqueGaps].filter((gapId) =>
+      scenario.interventionOptions.some(
+        (option) => option.id === interventions[gapId]
+      )
     ).length;
 
+    const practicalComplete = classified === READINESS_DIMENSIONS.length;
+
+    const questionsComplete =
+      validGaps.length === 2 &&
+      uniqueGaps.size === 2 &&
+      interventionCount === 2;
+
+    if (stage === "practical") {
+      return {
+        completed: practicalComplete,
+        answered: classified,
+        total: READINESS_DIMENSIONS.length,
+      };
+    }
+
+    if (stage === "questions") {
+      return {
+        completed: questionsComplete,
+        answered: validGaps.length + interventionCount,
+        total: 4,
+      };
+    }
+
     return {
-      completed:
-        classified === 6 &&
-        validGaps.length === 2 &&
-        new Set(validGaps).size === 2 &&
-        interventionCount === 2,
+      completed: practicalComplete && questionsComplete,
       answered: classified + validGaps.length + interventionCount,
-      total: 10,
+      total: READINESS_DIMENSIONS.length + 4,
     };
   },
 

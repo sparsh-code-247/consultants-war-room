@@ -170,3 +170,4 @@ export function getMeceCase(scenarioId = "perfectStorm") {
 
   return scenarioKey ? MECE_CASES[scenarioKey] : null;
 }
+

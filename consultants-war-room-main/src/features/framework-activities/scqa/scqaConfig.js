@@ -366,7 +366,7 @@ export function getScqaCase(scenarioId) {
 
 
 export const activityConfig = {
-  id: "SCQA",
+  id: "scqa",
   title: "SCQA Narrative",
   maxScore: SCQA_MAX_SCORE,
   duration: 3,
