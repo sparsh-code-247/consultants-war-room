@@ -1,0 +1,439 @@
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f4ef;
+  color: #26352f;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 7%;
+}
+
+.app-header,
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 13px;
+}
+
+.brand-mark {
+  background: #526f62;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.project-label,
+.eyebrow,
+.system-status,
+.app-footer {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.project-label {
+  color: #526f62;
+  font-weight: bold;
+}
+
+.welcome-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 750px;
+  margin: 80px auto;
+  width: 100%;
+}
+
+.eyebrow {
+  color: #526f62;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  margin: 18px 0;
+}
+
+.welcome-description {
+  color: #65736c;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 570px;
+}
+
+.start-button {
+  background: #526f62;
+  color: white;
+  border: none;
+  padding: 16px 28px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+.start-button:hover {
+  background: #40594e;
+}
+
+.system-status {
+  color: #526f62;
+  margin-top: 25px;
+}
+
+.app-footer {
+  border-top: 1px solid #d9ddd7;
+  padding-top: 22px;
+  color: #77827b;
+}
+
+.welcome-section h1 {
+  color: #26352f;
+}
+
+
+.team-setup {
+  flex: 1;
+  width: 100%;
+  max-width: 680px;
+  margin: 55px auto;
+}
+
+.team-setup h1 {
+  color: #26352f;
+  font-size: 46px;
+  margin: 12px 0;
+}
+
+.team-description {
+  color: #65736c;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.team-form {
+  background: #ffffff;
+  padding: 30px;
+  border: 1px solid #e2e5df;
+  border-radius: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 30px;
+}
+
+.form-group label,
+.members-heading h2 {
+  font-weight: 700;
+  color: #26352f;
+}
+
+.form-group input,
+.member-input input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d8ded8;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.member-input input:focus {
+  border-color: #526f62;
+}
+
+.form-group small {
+  color: #77827b;
+  text-align: right;
+}
+
+.members-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.members-heading h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.members-heading p {
+  font-size: 13px;
+  color: #77827b;
+}
+
+.members-heading span {
+  color: #526f62;
+  font-weight: bold;
+}
+
+.member-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.member-number {
+  color: #526f62;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.add-member,
+.remove-member {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #526f62;
+  font-weight: bold;
+}
+
+.add-member {
+  margin: 10px 0 25px;
+}
+
+.remove-member {
+  font-size: 12px;
+}
+
+.form-error {
+  color: #b42318;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.submit-team {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.form-note {
+  color: #77827b;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.back-button {
+  display: block;
+  margin: 18px auto 0;
+  background: transparent;
+  border: none;
+  color: #526f62;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+
+.team-summary {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e5df;
+  border-radius: 10px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.team-summary h2 {
+  font-size: 18px;
+  color: #26352f;
+}
+
+.team-summary ul {
+  padding-left: 22px;
+  color: #526f62;
+  line-height: 2;
+}
+
+.back-button {
+  display: block;
+  margin: 18px auto 0;
+  background: transparent;
+  border: none;
+  color: #526f62;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+
+.case-file-container {
+  width: min(1120px, 92%);
+  margin: 42px auto;
+  color: #263B31;
+}
+
+.case-file-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.case-file-header h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(34px, 4vw, 48px);
+}
+
+.case-file-header p,
+.case-file-section > p {
+  max-width: 760px;
+  color: #53675C;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.case-file-confidential {
+  padding: 9px 13px;
+  border: 1px solid #D9C9A8;
+  border-radius: 6px;
+  color: #8A6A32;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.case-file-client,
+.case-file-section {
+  margin-bottom: 22px;
+  padding: 26px;
+  background: #FFFFFF;
+  border: 1px solid #E1E8E1;
+  border-radius: 12px;
+}
+
+.case-file-label {
+  color: #648071;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.2px;
+}
+
+.case-file-client h2,
+.case-file-section h2 {
+  margin: 12px 0;
+  font-size: 24px;
+  color: #183B2C;
+}
+
+.case-file-client > p {
+  color: #617269;
+  font-size: 15px;
+}
+
+.case-file-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 22px;
+}
+
+.case-file-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.case-file-stats strong {
+  font-size: 25px;
+  color: #075B42;
+}
+
+.case-file-stats span {
+  color: #66776D;
+  font-size: 13px;
+}
+
+.case-file-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.case-file-metrics article {
+  padding: 18px;
+  background: #F5F8F5;
+  border: 1px solid #E4EBE4;
+  border-radius: 9px;
+}
+
+.case-file-metrics article > span {
+  display: block;
+  color: #617269;
+  font-size: 13px;
+}
+
+.case-file-metrics strong {
+  display: block;
+  margin: 10px 0;
+  color: #075B42;
+  font-size: 25px;
+}
+
+.case-file-metrics p {
+  margin: 0;
+  color: #66776D;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.case-file-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.case-file-footer p {
+  max-width: 600px;
+  color: #617269;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .case-file-header,
+  .case-file-footer {
+    flex-direction: column;
+  }
+
+  .case-file-stats {
+    gap: 28px;
+  }
+}

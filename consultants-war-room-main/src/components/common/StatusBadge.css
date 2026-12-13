@@ -1,0 +1,88 @@
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Badge sizes */
+
+.status-badge--medium {
+  padding: 7px 12px;
+  font-size: 12px;
+}
+
+.status-badge--small {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+/* Status indicator */
+
+.status-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Success */
+
+.status-badge--success {
+  color: #286B46;
+  background: #EAF3EC;
+  border-color: #D8E9DC;
+}
+
+/* Warning */
+
+.status-badge--warning {
+  color: #93651E;
+  background: #FAF3E5;
+  border-color: #F0E4C9;
+}
+
+/* Danger */
+
+.status-badge--danger {
+  color: #A84444;
+  background: #F9ECEB;
+  border-color: #F0DAD8;
+}
+
+/* Information */
+
+.status-badge--info {
+  color: #426D86;
+  background: #EDF3F6;
+  border-color: #DCE8EE;
+}
+
+/* Default */
+
+.status-badge--default {
+  color: #59685F;
+  background: #F0F2EF;
+  border-color: #E4E9E3;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .status-badge--medium {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .status-badge--small {
+    font-size: 10px;
+  }
+}
