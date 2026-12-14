@@ -63,10 +63,33 @@ function scoreRanking(answers, scenario) {
 }
 
 // Part 2: Cumulative impact (6 marks)
+
 function scoreCumulativeImpact(answers, scenario) {
   const cumulative = answers.cumulative || {};
+  const ranks = answers.ranks || {};
 
-  return scenario.items.reduce((score, item) => {
+  // Match the exact order used by ParetoActivity.
+  const rankedItems = [...scenario.items].sort((a, b) => {
+    const rankA = ["1", "2", "3", "4", "5", "6"].includes(
+      String(ranks[a.id])
+    )
+      ? Number(ranks[a.id])
+      : 99;
+
+    const rankB = ["1", "2", "3", "4", "5", "6"].includes(
+      String(ranks[b.id])
+    )
+      ? Number(ranks[b.id])
+      : 99;
+
+    if (rankA !== rankB) {
+      return rankA - rankB;
+    }
+
+    return b.value - a.value;
+  });
+
+  return rankedItems.reduce((score, item, index) => {
     const rawValue = cumulative[item.id];
 
     if (rawValue === "" || rawValue == null) {
@@ -74,28 +97,22 @@ function scoreCumulativeImpact(answers, scenario) {
     }
 
     const submittedValue = Number(rawValue);
+    const expectedValue = scenario.cumulative[index];
 
     if (
       !Number.isFinite(submittedValue) ||
+      !Number.isFinite(expectedValue) ||
       submittedValue < 0 ||
       submittedValue > 100
     ) {
       return score;
     }
 
-    const expectedValues = getExpectedCumulativeValues(
-      scenario,
-      item.id
-    );
-
-    const isCorrect = expectedValues.some(
-      (expected) =>
-        Math.abs(submittedValue - expected) <= 0.7
-    );
-
-    return score + (isCorrect ? 1 : 0);
+    return score +
+      (Math.abs(submittedValue - expectedValue) <= 0.7 ? 1 : 0);
   }, 0);
 }
+
 
 // Part 3: Priority group (2 marks)
 function scorePriority(answers, scenario) {

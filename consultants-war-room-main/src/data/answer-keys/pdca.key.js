@@ -25,17 +25,6 @@ function scoreSequence(answers, scenario) {
     .sort((a, b) => a.order - b.order);
 
   const expectedIds = expectedCards.map((card) => card.id);
-  const uniqueCards = new Set(sequence);
-
-  // All eight cards must be present exactly once.
-  if (
-    sequence.length !== expectedIds.length ||
-    uniqueCards.size !== expectedIds.length ||
-    !expectedIds.every((id) => uniqueCards.has(id))
-  ) {
-    return 0;
-  }
-
   const marksPerStep = SEQUENCE_MAX / expectedIds.length;
 
   return expectedIds.reduce((score, expectedId, index) => {

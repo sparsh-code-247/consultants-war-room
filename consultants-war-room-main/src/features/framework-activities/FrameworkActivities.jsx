@@ -5,7 +5,7 @@ import { frameworkRegistry } from "../../data/frameworkRegistry";
 import PageLayout from "../../components/layout/PageLayout";
 import { useTimer } from "../../hooks/useTimer";
 import { getActiveScenarioId } from "../../utils/scenario/getActiveScenario";
-import { scoreFrameworkActivity } from "../../utils/scoring/frameworkScoring";
+import { scoreFrameworkActivity } from "../../utils/scoring/scoringEngine";
 import "./FrameworkActivities.css";
 import {
   activityConfig as meceProgressConfig,

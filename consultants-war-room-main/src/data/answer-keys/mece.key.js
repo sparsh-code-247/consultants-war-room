@@ -8,8 +8,12 @@ const SCENARIO_IDS = ["A", "B", "C", "D", "E"];
 
 function scoreExplanation(answer = "") {
   if (typeof answer !== "string" || !answer.trim()) {
-    return 0;
-  }
+  return {
+    conceptualUnderstanding: 0,
+    scenarioApplication: 0,
+    total: 0,
+  };
+}
 
   const text = answer.toLowerCase();
 

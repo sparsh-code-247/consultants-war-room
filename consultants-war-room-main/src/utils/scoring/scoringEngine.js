@@ -48,13 +48,12 @@ const COMPLEMENTARITY_FUNCTIONS = {
   scqa: ["problemStructuring"],
 
   fishbone: ["causeAnalysis"],
-  changeReadiness: ["causeAnalysis"],
-
   pdca: ["causeAnalysis", "prioritisation"],
   valueDriverTree: ["causeAnalysis", "prioritisation"],
+  changeReadiness: ["causeAnalysis"],
 
   pareto: ["prioritisation"],
-  ansoff: [],
+  ansoff: ["prioritisation"],
   raci: [],
 };
 
@@ -171,9 +170,12 @@ export function scoreMission2(gameState = {}) {
         ) / frameworkScores.length
       : 0;
 
-  const toolkitApplication = roundScore(
-    (averageFrameworkPercentage / 100) * 24
-  );
+  const toolkitApplication =
+  selectedFrameworks.length >= 2
+    ? roundScore(
+        (averageFrameworkPercentage / 100) * 24
+      )
+    : 0;
 
   const relevanceRatings = selectedFrameworks.map((frameworkId) => {
     const framework = frameworkRegistry.find(
@@ -341,6 +343,104 @@ export function scoreEntireGame(gameState = {}) {
   ])
 );
 
+  const assessmentComponents = [
+    {
+      id: "specialisation",
+      title: "Consulting Specialisation",
+      score: mission1.specialisation,
+      maximum: 3,
+    },
+    {
+      id: "clientManagement",
+      title: "Client Management",
+      score: mission1.clientManagement,
+      maximum: 7,
+    },
+    {
+      id: "engagementSetup",
+      title: "Engagement Setup",
+      score: mission1.engagementSetup,
+      maximum: 5,
+    },
+    {
+      id: "frameworkRelevance",
+      title: "Framework Relevance",
+      score: mission2.frameworkRelevance,
+      maximum: 8,
+    },
+    {
+      id: "complementarity",
+      title: "Framework Complementarity",
+      score: mission2.complementarity,
+      maximum: 4,
+    },
+    {
+      id: "toolkitApplication",
+      title: "Framework Application",
+      score: mission2.toolkitApplication,
+      maximum: 24,
+    },
+    {
+      id: "finalDiagnosis",
+      title: "Final Diagnosis",
+      score: mission2.finalDiagnosis,
+      maximum: 4,
+    },
+    {
+      id: "boardroomBudget",
+      title: "Boardroom Budget",
+      score: mission3.boardroomBudget,
+      maximum: 13,
+    },
+    {
+      id: "changeManagement",
+      title: "Change Management",
+      score: mission3.changeManagement,
+      maximum: 7,
+    },
+    {
+      id: "ethics",
+      title: "Ethical Decision-Making",
+      score: mission3.ethics,
+      maximum: 5,
+    },
+    {
+      id: "surpriseEvent",
+      title: "Surprise Event",
+      score: mission3.surpriseEvent,
+      maximum: 5,
+    },
+    {
+      id: "frameworkSelection",
+      title: "Final Framework Selection",
+      score: finalRecommendation.frameworkSelection,
+      maximum: 5,
+    },
+    {
+      id: "budgetAlignment",
+      title: "Final Budget Alignment",
+      score: finalRecommendation.budgetAlignment,
+      maximum: 5,
+    },
+    {
+      id: "recommendationQuality",
+      title: "Recommendation Quality",
+      score: finalRecommendation.recommendationQuality,
+      maximum: 5,
+    },
+  ];
+
+  const improvementAreas = assessmentComponents
+    .map((component) => ({
+      ...component,
+      percentage: roundScore(
+        (component.score / component.maximum) * 100
+      ),
+    }))
+    .filter((component) => component.percentage < 60)
+    .sort((a, b) => a.percentage - b.percentage)
+    .slice(0, 3);
+
   return {
     scores: {
       mission1,
@@ -352,5 +452,6 @@ export function scoreEntireGame(gameState = {}) {
     maximum: 100,
     performanceBand: null,
     frameworkFeedback,
+    improvementAreas,
   };
 }

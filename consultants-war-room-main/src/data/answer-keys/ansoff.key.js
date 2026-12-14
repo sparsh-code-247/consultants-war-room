@@ -37,22 +37,24 @@ export function scoreResponse(answers = {}, scenarioId) {
     submittedRanks.map(String)
   ).size === 4;
 
-  const riskRanking =
-    allRanksPresent && allRanksUnique
-      ? ANSOFF_QUADRANTS.reduce(
-          (score, quadrant) =>
-            Number(answers.riskRanking[quadrant.id]) ===
-            Number(scenario.acceptedRiskOrder[quadrant.id])
-              ? score + 2
-              : score,
-          0
-        )
-      : 0;
+  const riskRanking = ANSOFF_QUADRANTS.reduce(
+  (score, quadrant) => {
+    const submittedRank = String(
+      answers.riskRanking?.[quadrant.id] || ""
+    );
 
-  return {
-    classification,
-    riskRanking,
-    total: classification + riskRanking,
-    maximum: 16,
-  };
+    const isValidRank = ["1", "2", "3", "4"].includes(
+      submittedRank
+    );
+
+    return score + (
+      isValidRank &&
+      Number(submittedRank) ===
+        Number(scenario.acceptedRiskOrder[quadrant.id])
+        ? 2
+        : 0
+    );
+  },
+  0
+);
 }

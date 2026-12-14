@@ -79,12 +79,12 @@ export const BMC_CASES = {
       "customer_relationships",
       "revenue_streams",
     ],
-    priorityWeights: {
-      channels: 2,
-      value_propositions: 2,
-      customer_relationships: 2,
-      revenue_streams: 1,
-    },
+    priorityReasonRubric: {
+    channels: ["online conversion", "digital channels", "website", "mobile app", "customer access"],
+    value_propositions: ["customer proposition", "convenient shopping", "local demand", "customer needs"],
+    customer_relationships: ["repeat visits", "customer service", "customer experience", "customer confidence"],
+    revenue_streams: ["same store sales", "sales growth", "revenue", "store productivity"],
+   },
     justificationRubric: {
       evidence: ["30% of new stores below target", "same-store sales growth of 4%", "online conversion fell from 3.2% to 2.5%", "store operating costs increased by 14%"],
       impact: ["expansion is not translating into proportional store productivity", "digital conversion is weakening", "higher operating costs can erode the value of growth"],
@@ -113,12 +113,12 @@ export const BMC_CASES = {
       "key_partnerships",
       "cost_structure",
     ],
-    priorityWeights: {
-      key_activities: 2,
-      key_resources: 2,
-      key_partnerships: 1,
-      cost_structure: 2,
-    },
+    priorityReasonRubric: {
+  key_activities: ["replenishment", "inventory management", "procurement", "stock handling", "reconciliation"],
+  key_resources: ["inventory", "warehouse", "working capital", "replenishment systems"],
+  key_partnerships: ["suppliers", "logistics providers", "technology partners", "product flow"],
+  cost_structure: ["slow moving stock", "emergency purchasing", "holding costs", "operating costs"],
+},
     justificationRubric: {
       evidence: ["inventory value increased by 22%", "12% of active lines experienced stockouts", "slow-moving inventory represented 18% of inventory value", "emergency purchasing increased by 25%"],
       impact: ["capital is tied up in slow-moving stock", "stockouts create lost sales and availability problems", "emergency procurement increases operating costs"],
@@ -147,12 +147,12 @@ export const BMC_CASES = {
       "key_activities",
       "value_propositions",
     ],
-    priorityWeights: {
-      customer_relationships: 2,
-      channels: 1,
-      key_activities: 2,
-      value_propositions: 2,
-    },
+    priorityReasonRubric: {
+  customer_relationships: ["repeat purchases", "customer confidence", "complaints", "service recovery"],
+  channels: ["delivery", "website", "mobile app", "fulfilment", "customer access"],
+  key_activities: ["order processing", "picking", "packing", "complaint resolution", "delivery coordination"],
+  value_propositions: ["accurate orders", "dependable delivery", "responsive service", "convenient shopping"],
+},
     justificationRubric: {
       evidence: ["repeat purchases declined from 38% to 30%", "16% of online orders were late", "order errors affected 4% of orders", "complaints increased by 20%"],
       impact: ["customers may lose confidence in fulfilment", "poor service can reduce repeat purchases", "delivery and order problems weaken the customer proposition"],
@@ -181,12 +181,12 @@ export const BMC_CASES = {
       "value_propositions",
       "customer_relationships",
     ],
-    priorityWeights: {
-      key_resources: 2,
-      key_activities: 2,
-      value_propositions: 1,
-      customer_relationships: 2,
-    },
+    priorityReasonRubric: {
+  key_resources: ["employees", "workforce", "staff", "employee capability", "employee turnover"],
+  key_activities: ["recruitment", "onboarding", "training", "workforce planning", "store management"],
+  value_propositions: ["knowledgeable staff", "service quality", "consistent store experiences"],
+  customer_relationships: ["customer interactions", "service consistency", "employee continuity"],
+},
     justificationRubric: {
       evidence: ["turnover rose from 24% to 34%", "first-year employees accounted for 42% of exits", "20% of stores were understaffed", "training completion was 58%"],
       impact: ["workforce instability affects service consistency", "understaffing places pressure on store operations", "low training completion can weaken employee capability"],
@@ -215,12 +215,12 @@ export const BMC_CASES = {
       "cost_structure",
       "customer_relationships",
     ],
-    priorityWeights: {
-      key_activities: 2,
-      key_resources: 2,
-      cost_structure: 2,
-      customer_relationships: 1,
-    },
+    priorityReasonRubric: {
+  key_activities: ["inventory management", "warehouse operations", "order fulfilment", "workforce planning", "procurement"],
+  key_resources: ["employees", "inventory", "warehouses", "digital systems", "operating resources"],
+  cost_structure: ["operating costs", "cost pressures", "inventory imbalance", "inefficiencies"],
+  customer_relationships: ["customer experience", "repeat purchases", "customer confidence", "service delivery"],
+},
     justificationRubric: {
       evidence: ["inventory imbalance", "warehouse delays", "order inaccuracies", "workforce instability"],
       impact: ["operational weaknesses reinforce one another", "fulfilment problems affect customer experience", "workforce instability can disrupt service and productivity"],
@@ -280,9 +280,19 @@ export const activityConfig = {
       uniquePriorities.length === 3 &&
       validPriorities.length === 3;
 
-    const hasJustification = Boolean(
-      String(answers.justification || "").trim()
-    );
+    const priorityReasons = answers.priorityReasons || {};
+
+const completedPriorityReasons = validPriorities.filter(
+  (id) => Boolean(String(priorityReasons[id] || "").trim())
+).length;
+
+const hasPriorityReasons =
+  validPriorities.length === 3 &&
+  completedPriorityReasons === 3;
+
+const hasJustification = Boolean(
+  String(answers.justification || "").trim()
+);    
 
     if (stage === "practical") {
       return {
@@ -293,25 +303,30 @@ export const activityConfig = {
     }
 
     if (stage === "questions") {
-      return {
-        completed: hasValidPriorities && hasJustification,
-        answered:
-          validPriorities.length + (hasJustification ? 1 : 0),
-        total: 4,
-      };
-    }
+  return {
+    completed:
+      hasValidPriorities &&
+      hasPriorityReasons &&
+      hasJustification,
+    answered:
+      completedPriorityReasons +
+      (hasJustification ? 1 : 0),
+    total: 4,
+  };
+}
 
     return {
-      completed:
-        mapped === scenario.informationCards.length &&
-        hasValidPriorities &&
-        hasJustification,
-      answered:
-        mapped +
-        validPriorities.length +
-        (hasJustification ? 1 : 0),
-      total: scenario.informationCards.length + 4,
-    };
+  completed:
+    mapped === scenario.informationCards.length &&
+    hasValidPriorities &&
+    hasPriorityReasons &&
+    hasJustification,
+  answered:
+    mapped +
+    completedPriorityReasons +
+    (hasJustification ? 1 : 0),
+  total: scenario.informationCards.length + 4,
+};
   },
 
   getScenario: getBmcCase,

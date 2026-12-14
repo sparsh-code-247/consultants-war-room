@@ -386,3 +386,33 @@
     padding: 12px;
   }
 }
+
+.bmc-priority-reasons {
+  margin-top: 24px;
+}
+
+.bmc-priority-reason {
+  margin-top: 16px;
+}
+
+.bmc-priority-reason label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.bmc-priority-reason textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 12px;
+  border: 1px solid #d6ddd5;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #26352b;
+}
+
+.bmc-priority-reason textarea:focus {
+  outline: 2px solid #9aaf9b;
+  outline-offset: 1px;
+}

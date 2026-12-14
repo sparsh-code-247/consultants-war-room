@@ -20,6 +20,7 @@ function BMCActivity({
     ? answers.priorityBlocks
     : [];
   const justification = answers.justification || "";
+  const priorityReasons = answers.priorityReasons || {};
 
   if (!scenario) {
     return (
@@ -58,8 +59,14 @@ function BMCActivity({
   const justificationComplete =
     Boolean(String(justification).trim());
 
+  const priorityReasonsComplete = validPriorities.every(
+  (id) => Boolean(String(priorityReasons[id] || "").trim())
+);
+
   const questionsComplete =
-    prioritiesComplete && justificationComplete;
+   prioritiesComplete &&
+   priorityReasonsComplete &&
+   justificationComplete;
 
   const handleMatchChange = (cardId, blockId) => {
     if (isLocked || !onSaveAnswers) return;
@@ -93,6 +100,16 @@ function BMCActivity({
     });
   };
 
+  const handlePriorityReasonChange = (blockId, value) => {
+  if (isLocked || !onSaveAnswers) return;
+
+  onSaveAnswers({
+    priorityReasons: {
+      ...priorityReasons,
+      [blockId]: value,
+    },
+  });
+};
   const handleJustificationChange = (value) => {
     if (isLocked || !onSaveAnswers) return;
 
@@ -235,6 +252,43 @@ function BMCActivity({
               })}
             </div>
 
+{validPriorities.length > 0 && (
+  <div className="bmc-priority-reasons">
+    <div className="bmc-section-heading">
+      <div>
+        <h3>Support each priority</h3>
+        <p>
+          Explain why each selected block needs attention.
+          Refer to the specific RetailMax problem or evidence.
+        </p>
+      </div>
+    </div>
+
+    {validPriorities.map((blockId) => {
+      const block = blocks.find((item) => item.id === blockId);
+
+      return (
+        <div className="bmc-priority-reason" key={blockId}>
+          <label htmlFor={`priority-reason-${blockId}`}>
+            <strong>{block?.label || blockId}</strong>
+          </label>
+
+          <textarea
+            id={`priority-reason-${blockId}`}
+            value={priorityReasons[blockId] || ""}
+            onChange={(event) =>
+              handlePriorityReasonChange(blockId, event.target.value)
+            }
+            placeholder={`Why does ${block?.label || "this block"} need attention?`}
+            rows={2}
+            disabled={isLocked}
+          />
+        </div>
+      );
+    })}
+  </div>
+)}
+
             <p className="bmc-note">
               Select exactly three blocks. Consider the business
               evidence and the underlying problem before making
@@ -242,10 +296,10 @@ function BMCActivity({
             </p>
 
             <p className="bmc-note">
-              {prioritiesComplete
-                ? "Three unique priority blocks have been selected."
-                : "Your selection must contain exactly three different blocks."}
-            </p>
+  {questionsComplete
+    ? "Your priority selections and explanations are complete."
+    : "Select three different blocks, explain each choice, and complete the overall management justification."}
+</p>
           </section>
 
           <section className="bmc-panel">

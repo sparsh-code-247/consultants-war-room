@@ -87,9 +87,11 @@ function BoardroomBudget() {
     if (isLocked) return;
 
     const amount =
-      value === ""
-        ? ""
-        : Math.round(Number(value) * 10) / 10;
+  value === ""
+    ? ""
+    : Math.round(
+        (Number(value) + Number.EPSILON) * 100
+      ) / 100;
 
     if (
       amount !== "" &&
@@ -234,7 +236,7 @@ function BoardroomBudget() {
                   type="number"
                   min="0"
                   max="5"
-                  step="0.1"
+                  step="0.01"
                   value={allocations[investment.id] ?? ""}
                   onChange={(event) =>
                     updateAllocation(

@@ -23,7 +23,7 @@ const FRAMEWORK_EVALUATORS = {
     scoreMece(answers, SCENARIO_LETTERS[scenarioId]),
 
   fishbone: (answers, scenarioId) =>
-    scoreFishbone(answers, SCENARIO_LETTERS[scenarioId]),
+  scoreFishbone(answers, scenarioId),
 
   pareto: scorePareto,
   ansoff: scoreAnsoff,

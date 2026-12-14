@@ -77,6 +77,7 @@ function Results() {
 
   const frameworkFeedback =
     results.frameworkFeedback || results.frameworksFeedback || {};
+    const improvementAreas = results.improvementAreas || [];
 
   return (
     <PageLayout className="results-page">
@@ -197,6 +198,42 @@ function Results() {
             })}
           </div>
         </section>
+
+{improvementAreas.length > 0 && (
+  <section className="results-improvement-section">
+    <div className="results-section-heading">
+      <div>
+        <span className="results-eyebrow">DEVELOPMENT PRIORITIES</span>
+        <h2>Areas for Improvement</h2>
+      </div>
+      <span className="results-max-score">
+        {improvementAreas.length} PRIORITIES
+      </span>
+    </div>
+
+    <div className="results-improvement-list">
+      {improvementAreas.map((area, index) => (
+        <article className="results-improvement-item" key={area.id}>
+          <div className="results-improvement-rank">
+            {String(index + 1).padStart(2, "0")}
+          </div>
+
+          <div className="results-improvement-info">
+            <h3>{area.title}</h3>
+            <p>
+              This component scored below the 60% performance
+              threshold and needs further attention.
+            </p>
+          </div>
+
+          <div className="results-improvement-score">
+            {area.percentage}%
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
 
         <section className="results-framework-section">
           <div className="results-section-heading">

@@ -11,26 +11,42 @@ function scoreBlockMatches(answers, scenario) {
 }
 
 function scorePriorities(answers, scenario) {
-  const selected = answers.priorityBlocks;
+  const selected = Array.isArray(answers.priorityBlocks)
+    ? answers.priorityBlocks
+    : [];
 
-  if (!Array.isArray(selected) || selected.length !== 3) {
-    return 0;
-  }
-
-  const unique = [...new Set(selected)];
-
-  if (unique.length !== 3) {
-    return 0;
-  }
+  const reasons = answers.priorityReasons || {};
+  const unique = [...new Set(selected)].slice(0, 3);
 
   return unique.reduce((score, blockId) => {
-    return score + (scenario.priorityWeights[blockId] || 0);
+    // Ignore invalid block IDs.
+    if (!scenario.blocks.some((block) => block.id === blockId)) {
+      return score;
+    }
+
+    let blockScore = 0;
+
+    // 1 mark for selecting a relevant block.
+    if (scenario.acceptedPriorityBlocks.includes(blockId)) {
+      blockScore += 1;
+    }
+
+    // 1 mark for a relevant supporting explanation.
+    const acceptedReasons =
+      scenario.priorityReasonRubric?.[blockId] || [];
+
+    if (matchesConcept(reasons[blockId], acceptedReasons)) {
+      blockScore += 1;
+    }
+
+    return score + blockScore;
   }, 0);
 }
 
 function normalise(text) {
   return String(text || "")
     .toLowerCase()
+    .replace(/[-–—]/g, " ")
     .replace(/[^\w\s%.-]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
