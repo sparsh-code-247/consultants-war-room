@@ -9,6 +9,14 @@ function Welcome() {
   const { gameState, dispatch } = useGame();
 const [showRestartOptions, setShowRestartOptions] = useState(false);
 
+function resumeCurrentSession() {
+  dispatch({
+    type: "RESUME_SESSION",
+  });
+
+  setShowRestartOptions(false);
+}
+
 function enterWarRoom() {
   if (gameState.session.scenarioId) {
     setShowRestartOptions(true);
@@ -157,6 +165,20 @@ function startSelectedRun(mode) {
         Choose whether to repeat your previous case or begin
         with a different business challenge.
       </p>
+
+{gameState.navigation.homeReturnScreen && (
+  <button
+    type="button"
+    className="restart-option"
+    onClick={resumeCurrentSession}
+  >
+    <span>
+      <strong>Resume Current Session</strong>
+      <small>Continue from where your team left off.</small>
+    </span>
+    <span aria-hidden="true">→</span>
+  </button>
+)}
 
       <button
         type="button"

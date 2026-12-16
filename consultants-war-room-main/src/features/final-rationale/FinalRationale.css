@@ -315,3 +315,13 @@
     padding-top: 9px;
   }
 }
+
+.final-no-framework {
+  padding: 16px 18px;
+  border: 1px solid #E3E7DC;
+  border-radius: 8px;
+  background: #F7F8F4;
+  color: #78867D;
+  font-size: 13px;
+  line-height: 1.6;
+}

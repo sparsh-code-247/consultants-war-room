@@ -170,12 +170,16 @@ export function scoreMission2(gameState = {}) {
         ) / frameworkScores.length
       : 0;
 
-  const toolkitApplication =
-  selectedFrameworks.length >= 2
-    ? roundScore(
+  const frameworkSelectionTimedOut = (
+  gameState.timer?.expiredBlocks || []
+).includes("frameworkSelection");
+
+const toolkitApplication =
+  frameworkSelectionTimedOut && selectedFrameworks.length < 2
+    ? 0
+    : roundScore(
         (averageFrameworkPercentage / 100) * 24
-      )
-    : 0;
+      );
 
   const relevanceRatings = selectedFrameworks.map((frameworkId) => {
     const framework = frameworkRegistry.find(
@@ -327,6 +331,15 @@ export function scoreEntireGame(gameState = {}) {
     finalRecommendation.total
   );
 
+const performanceBand =
+  totalScore >= 85
+    ? "Exceptional"
+    : totalScore >= 70
+      ? "Strong"
+      : totalScore >= 50
+        ? "Developing"
+        : "Needs Improvement";
+
   const frameworkFeedback = Object.fromEntries(
   mission2.frameworkScores.map((frameworkScore) => [
     frameworkScore.frameworkId,
@@ -450,7 +463,7 @@ export function scoreEntireGame(gameState = {}) {
     },
     totalScore,
     maximum: 100,
-    performanceBand: null,
+    performanceBand,
     frameworkFeedback,
     improvementAreas,
   };

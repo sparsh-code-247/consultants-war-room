@@ -68,18 +68,23 @@ function FrameworkSelection() {
   }
 
   function continueAfterTimeout() {
-    if (!isTimeUp) return;
+  if (!isTimeUp || isSubmitted) return;
 
-    const nextScreen =
-      selectedFrameworks.length >= 2
-        ? "frameworkActivities"
-        : "finalDiagnosis";
+  dispatch({
+    type: "SUBMIT_SCREEN",
+    payload: "frameworkSelection",
+  });
 
-    dispatch({
-      type: "SET_SCREEN",
-      payload: nextScreen,
-    });
-  }
+  const nextScreen =
+    selectedFrameworks.length >= 2
+      ? "frameworkActivities"
+      : "finalDiagnosis";
+
+  dispatch({
+    type: "SET_SCREEN",
+    payload: nextScreen,
+  });
+}
 
   return (
     <PageLayout className="framework-selection-page">

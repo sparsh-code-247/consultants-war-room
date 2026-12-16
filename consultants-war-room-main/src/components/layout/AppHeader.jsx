@@ -25,10 +25,9 @@ function AppHeader({ onStartGame, showNavigation = false }) {
     REFERENCE_ACCESS_SCREENS.includes(currentScreen);
 
   function returnToWelcome() {
-    dispatch({
-      type: "SET_SCREEN",
-      payload: "welcome",
-    });
+  dispatch({
+    type: "RETURN_TO_WELCOME",
+  });
   }
 
   function openReference(screen) {

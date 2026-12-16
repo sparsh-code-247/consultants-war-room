@@ -89,9 +89,7 @@ function BoardroomBudget() {
     const amount =
   value === ""
     ? ""
-    : Math.round(
-        (Number(value) + Number.EPSILON) * 100
-      ) / 100;
+    : Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
     if (
       amount !== "" &&
@@ -105,11 +103,13 @@ function BoardroomBudget() {
       [id]: amount,
     };
 
-    const nextTotal = INVESTMENTS.reduce(
-      (total, item) =>
-        total + (Number(next[item.id]) || 0),
-      0
-    );
+    const nextTotal = Math.round(
+  INVESTMENTS.reduce(
+    (total, item) =>
+      total + (Number(next[item.id]) || 0),
+    0
+  ) * 100
+) / 100;
 
     if (nextTotal > MAX_BUDGET) {
       setError(

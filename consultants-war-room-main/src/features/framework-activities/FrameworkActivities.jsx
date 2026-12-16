@@ -265,31 +265,35 @@ const stageIsComplete = currentProgress?.completed === true;
     });
   }
 
-  if (frameworks.length === 0) {
-    return (
-      <PageLayout>
-        <main className="framework-activities-page">
-          <h1>No frameworks selected</h1>
-          <p>
-            Return to framework selection before starting the activities.
-          </p>
+  
+if (frameworks.length === 0) {
+  return (
+    <PageLayout>
+      <main className="framework-activities-page">
+        <h1>No frameworks selected</h1>
+        <p>
+          No frameworks were selected before the timer expired.
+          Framework application marks will be zero. You can
+          continue to the final diagnosis.
+        </p>
 
-          <button
-            type="button"
-            className="fa-primary-button"
-            onClick={() =>
-              dispatch({
-                type: "SET_SCREEN",
-                payload: "frameworkSelection",
-              })
-            }
-          >
-            Return to Framework Selection
-          </button>
-        </main>
-      </PageLayout>
-    );
-  }
+        <button
+          type="button"
+          className="fa-primary-button"
+          onClick={() =>
+            dispatch({
+              type: "SET_SCREEN",
+              payload: "finalDiagnosis",
+            })
+          }
+        >
+          Continue to Final Diagnosis
+        </button>
+      </main>
+    </PageLayout>
+  );
+}
+  
 
   if (!ActivityComponent) {
     return (

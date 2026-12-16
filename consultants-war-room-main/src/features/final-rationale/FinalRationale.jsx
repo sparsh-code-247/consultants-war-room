@@ -26,6 +26,8 @@ const BUDGET_PRIORITIES = [
   },
 ];
 
+const NO_FRAMEWORK_SELECTED = "noFrameworkSelected";
+
 function FinalRationale() {
   const { gameState, dispatch } = useGame();
 
@@ -43,8 +45,11 @@ function FinalRationale() {
   ).includes("finalRationale");
 
   const [leadFramework, setLeadFramework] = useState(
-    savedAnswers.leadFramework || ""
-  );
+  savedAnswers.leadFramework ||
+    (selectedFrameworkDetails.length === 0
+      ? NO_FRAMEWORK_SELECTED
+      : "")
+);
   const [budgetPriority, setBudgetPriority] = useState(
     savedAnswers.budgetPriority || ""
   );
@@ -121,24 +126,24 @@ function FinalRationale() {
     const results = scoreEntireGame(finalGameState);
 
     dispatch({
-      type: "SAVE_FINAL_RATIONALE",
-      payload: finalAnswers,
-    });
+  type: "SAVE_FINAL_RATIONALE",
+  payload: finalAnswers,
+});
 
-    dispatch({
-      type: "SAVE_RESULTS",
-      payload: results,
-    });
+dispatch({
+  type: "SUBMIT_SCREEN",
+  payload: "finalRationale",
+});
 
-    dispatch({
-      type: "SUBMIT_SCREEN",
-      payload: "finalRationale",
-    });
+dispatch({
+  type: "SAVE_RESULTS",
+  payload: results,
+});
 
-    dispatch({
-      type: "SET_SCREEN",
-      payload: "results",
-    });
+dispatch({
+  type: "SET_SCREEN",
+  payload: "results",
+});
   }
 
   return (
@@ -174,7 +179,8 @@ function FinalRationale() {
             </div>
             <strong>5 marks</strong>
           </div>
-
+          
+{selectedFrameworkDetails.length > 0 ? (
           <div className="final-framework-options">
             {selectedFrameworkDetails.map((framework) => (
               <button
@@ -194,6 +200,13 @@ function FinalRationale() {
               </button>
             ))}
           </div>
+          ) : (
+  <p className="final-no-framework">
+    No frameworks were selected during Mission 02.
+    Your final recommendation can still be submitted,
+    but no framework-selection marks will be awarded.
+  </p>
+)}
         </section>
 
         <section className="final-rationale-section">

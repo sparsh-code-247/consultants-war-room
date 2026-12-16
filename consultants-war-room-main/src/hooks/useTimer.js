@@ -24,8 +24,12 @@ export function useTimer(
   const timer = gameState.timer || {};
   const isThisBlock = timer.currentBlock === blockId;
 
+  const isAlreadyExpired = (
+    timer.expiredBlocks || []
+  ).includes(blockId);
+
   useEffect(() => {
-    if (!isThisBlock) {
+    if (!isThisBlock && !isAlreadyExpired) {
       dispatch({
         type: "START_TIMER",
         payload: {
@@ -35,9 +39,15 @@ export function useTimer(
         },
       });
     }
-  }, [blockId, durationSeconds, isThisBlock, dispatch]);
+  }, [
+    blockId,
+    durationSeconds,
+    isThisBlock,
+    isAlreadyExpired,
+    dispatch,
+  ]);
 
-  const [now, setNow] = useState(0);
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -49,15 +59,15 @@ export function useTimer(
 
   const deadline = isThisBlock ? timer.deadline : null;
 
-  const secondsRemaining = deadline
-    ? Math.max(
-        0,
-        Math.ceil((deadline - (now || deadline - durationSeconds * 1000)) / 1000)
-      )
-    : durationSeconds;
+  const secondsRemaining = isAlreadyExpired
+    ? 0
+    : deadline
+      ? Math.max(0, Math.ceil((deadline - now) / 1000))
+      : durationSeconds;
 
   const isWarning =
-    secondsRemaining <= WARNING_THRESHOLD && secondsRemaining > 0;
+    secondsRemaining <= WARNING_THRESHOLD &&
+    secondsRemaining > 0;
 
   const isExpired = secondsRemaining === 0;
 
@@ -65,14 +75,20 @@ export function useTimer(
     if (
       isExpired &&
       isThisBlock &&
-      !timer.expiredBlocks?.includes(blockId)
+      !isAlreadyExpired
     ) {
       dispatch({
         type: "EXPIRE_TIMER",
         payload: { blockId },
       });
     }
-  }, [isExpired, isThisBlock, blockId, timer.expiredBlocks, dispatch]);
+  }, [
+    isExpired,
+    isThisBlock,
+    isAlreadyExpired,
+    blockId,
+    dispatch,
+  ]);
 
   return {
     secondsRemaining,

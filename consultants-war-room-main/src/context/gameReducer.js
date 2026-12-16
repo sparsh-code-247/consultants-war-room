@@ -80,96 +80,103 @@ export const screenOrder = [
   "results",
 ];
 
+// Evidence Dossier is opened as a reference screen, not as a required
+// step in the main simulation sequence.
+const navigationOrder = screenOrder.filter(
+  (screen) => screen !== "evidenceDossier"
+);
+
+function addUnique(items = [], value) {
+  return items.includes(value) ? items : [...items, value];
+}
+
 export function gameReducer(state, action) {
   switch (action.type) {
     case "RESET_GAME":
-  return {
-    ...initialGameState,
-    session: {
-      ...initialGameState.session,
-    },
-    navigation: {
-      ...initialGameState.navigation,
-      currentScreen: "teamSetup",
-    },
-  };
-  case "RESTART_SESSION": {
-  const keepScenario = action.payload === "same";
+      return {
+        ...initialGameState,
+        session: {
+          ...initialGameState.session,
+        },
+        navigation: {
+          ...initialGameState.navigation,
+          currentScreen: "teamSetup",
+          visitedScreens: ["welcome", "teamSetup"],
+        },
+      };
 
-  return {
-    ...initialGameState,
+    case "RESTART_SESSION": {
+      const keepScenario = action.payload === "same";
 
-    session: {
-      ...initialGameState.session,
-      teamName: state.session.teamName,
-      members: [...(state.session.members || [])],
-      scenarioId: keepScenario
-        ? state.session.scenarioId
-        : null,
-      sessionId: null,
-      startedAt: null,
-    },
+      return {
+        ...initialGameState,
+        session: {
+          ...initialGameState.session,
+          teamName: state.session?.teamName || "",
+          members: [...(state.session?.members || [])],
+          scenarioId: keepScenario
+            ? state.session?.scenarioId || null
+            : null,
+          sessionId: null,
+          startedAt: null,
+        },
+        navigation: {
+          ...initialGameState.navigation,
+          currentScreen: "teamSetup",
+          visitedScreens: ["welcome", "teamSetup"],
+        },
+      };
+    }
 
-    navigation: {
-      ...initialGameState.navigation,
-      currentScreen: "teamSetup",
-      visitedScreens: ["welcome", "teamSetup"],
-    },
-  };
-}
     case "UPDATE_SESSION":
       return {
         ...state,
         session: {
           ...state.session,
-          ...action.payload,
+          ...(action.payload || {}),
         },
       };
 
+    case "OPEN_REFERENCE": {
+      const referenceScreen = action.payload;
 
-case "OPEN_REFERENCE": {
-  const referenceScreen = action.payload;
+      if (!["evidenceDossier", "caseFile"].includes(referenceScreen)) {
+        return state;
+      }
 
-  if (
-    !["evidenceDossier", "caseFile"].includes(referenceScreen)
-  ) {
-    return state;
-  }
+      const currentScreen = state.navigation.currentScreen;
+      const currentIsReference = [
+        "evidenceDossier",
+        "caseFile",
+      ].includes(currentScreen);
 
-  const currentScreen = state.navigation.currentScreen;
-  const currentIsReference = [
-    "evidenceDossier",
-    "caseFile",
-  ].includes(currentScreen);
+      return {
+        ...state,
+        navigation: {
+          ...state.navigation,
+          referenceReturnScreen: currentIsReference
+            ? state.navigation.referenceReturnScreen || "clientBriefing"
+            : currentScreen,
+          currentScreen: referenceScreen,
+          visitedScreens: addUnique(
+            state.navigation.visitedScreens || [],
+            referenceScreen
+          ),
+        },
+      };
+    }
 
-  return {
-    ...state,
-    navigation: {
-      ...state.navigation,
-      referenceReturnScreen: currentIsReference
-        ? state.navigation.referenceReturnScreen || "clientBriefing"
-        : currentScreen,
-      currentScreen: referenceScreen,
-      visitedScreens: state.navigation.visitedScreens.includes(
-        referenceScreen
-      )
-        ? state.navigation.visitedScreens
-        : [...state.navigation.visitedScreens, referenceScreen],
-    },
-  };
-}
-
-case "BACK_TO_SIMULATION":
-  return {
-    ...state,
-    navigation: {
-      ...state.navigation,
-      currentScreen:
-        state.navigation.referenceReturnScreen || "clientBriefing",
-      referenceMode: false,
-      referenceReturnScreen: null,
-    },
-  };
+    case "BACK_TO_SIMULATION":
+      return {
+        ...state,
+        navigation: {
+          ...state.navigation,
+          currentScreen:
+            state.navigation.referenceReturnScreen || "clientBriefing",
+          referenceMode: false,
+          referenceReturnScreen: null,
+        },
+      };
 
     case "SET_SCREEN": {
       const nextScreen = action.payload;
@@ -181,14 +188,37 @@ case "BACK_TO_SIMULATION":
         ...state.navigation,
       };
 
-      if (
-        typeof nextScreen !== "string" ||
-        !nextScreen.trim()
-      ) {
+      const currentIndex = navigationOrder.indexOf(
+        navigation.currentScreen
+      );
+      const nextIndex = navigationOrder.indexOf(nextScreen);
+
+      if (nextIndex === -1) {
         return state;
       }
 
       if (navigation.submittedScreens.includes(nextScreen)) {
+        return state;
+      }
+
+      const isReturningHome = nextScreen === "welcome";
+      const isPreviouslyVisited =
+        navigation.visitedScreens.includes(nextScreen);
+      const isNextScreen = nextIndex === currentIndex + 1;
+
+      const isApprovedTimeoutSkip =
+        navigation.currentScreen === "frameworkSelection" &&
+        nextScreen === "finalDiagnosis" &&
+        (state.timer?.expiredBlocks || []).includes(
+          "frameworkSelection"
+        );
+
+      if (
+        !isReturningHome &&
+        !isPreviouslyVisited &&
+        !isNextScreen &&
+        !isApprovedTimeoutSkip
+      ) {
         return state;
       }
 
@@ -197,74 +227,46 @@ case "BACK_TO_SIMULATION":
         navigation: {
           ...navigation,
           currentScreen: nextScreen,
-
-          visitedScreens: navigation.visitedScreens.includes(
-            nextScreen
-          )
+          visitedScreens: isPreviouslyVisited
             ? navigation.visitedScreens
             : [...navigation.visitedScreens, nextScreen],
-
-          completedScreens: navigation.completedScreens.includes(
+          completedScreens: addUnique(
+            navigation.completedScreens,
             navigation.currentScreen
-          )
-            ? navigation.completedScreens
-            : [
-                ...navigation.completedScreens,
-                navigation.currentScreen,
-              ],
-        },
-      };
-    }
-
-    case "UPDATE_MISSION1": {
-      if (
-        (state.navigation.submittedScreens || []).includes("mission1") ||
-        (state.timer.expiredBlocks || []).includes("mission1")
-      ) {
-        return state;
-      }
-
-      const payload = action.payload || {};
-
-      return {
-        ...state,
-        mission1: {
-          ...state.mission1,
-          ...payload,
+          ),
         },
       };
     }
 
     case "SELECT_FRAMEWORKS": {
-  const selected = action.payload;
+      const selected = action.payload;
 
-  // Students select frameworks one at a time.
-  // The 2-framework minimum is enforced when they continue.
-  if (
-    !Array.isArray(selected) ||
-    selected.length > 3 ||
-    new Set(selected).size !== selected.length
-  ) {
-    return state;
-  }
+      if (
+        !Array.isArray(selected) ||
+        selected.length > 3 ||
+        new Set(selected).size !== selected.length
+      ) {
+        return state;
+      }
 
-  if (
-    (state.navigation.submittedScreens || []).includes(
-      "frameworkSelection"
-    ) ||
-    (state.timer.expiredBlocks || []).includes("frameworkSelection")
-  ) {
-    return state;
-  }
+      if (
+        (state.navigation.submittedScreens || []).includes(
+          "frameworkSelection"
+        ) ||
+        (state.timer.expiredBlocks || []).includes("frameworkSelection")
+      ) {
+        return state;
+      }
 
-  return {
-    ...state,
-    frameworks: {
-      ...state.frameworks,
-      selected,
-    },
-  };
-}
+      return {
+        ...state,
+        frameworks: {
+          ...state.frameworks,
+          selected,
+        },
+      };
+    }
+
     case "SAVE_DIAGNOSIS_ANSWERS": {
       if (
         (state.navigation.submittedScreens || []).includes(
@@ -292,6 +294,7 @@ case "BACK_TO_SIMULATION":
       if (
         typeof screen !== "string" ||
         !screen.trim() ||
+        !screenOrder.includes(screen) ||
         (state.navigation.submittedScreens || []).includes(screen)
       ) {
         return state;
@@ -301,20 +304,14 @@ case "BACK_TO_SIMULATION":
         ...state,
         navigation: {
           ...state.navigation,
-
-          submittedScreens: [
-            ...(state.navigation.submittedScreens || []),
-            screen,
-          ],
-
-          completedScreens: (
-            state.navigation.completedScreens || []
-          ).includes(screen)
-            ? state.navigation.completedScreens
-            : [
-                ...(state.navigation.completedScreens || []),
-                screen,
-              ],
+          submittedScreens: addUnique(
+            state.navigation.submittedScreens || [],
+            screen
+          ),
+          completedScreens: addUnique(
+            state.navigation.completedScreens || [],
+            screen
+          ),
         },
       };
     }
@@ -333,9 +330,15 @@ case "BACK_TO_SIMULATION":
       }
 
       const currentActivity =
-        state.frameworks.activities[frameworkId];
+        state.frameworks?.activities?.[frameworkId] || {};
 
-      if (currentActivity?.submitted) {
+      if (
+        currentActivity.submitted ||
+        (state.navigation.submittedScreens || []).includes(
+          "frameworkActivities"
+        ) ||
+        (state.timer.expiredBlocks || []).includes("frameworkActivities")
+      ) {
         return state;
       }
 
@@ -348,7 +351,7 @@ case "BACK_TO_SIMULATION":
             [frameworkId]: {
               ...currentActivity,
               answers: {
-                ...(currentActivity?.answers || {}),
+                ...(currentActivity.answers || {}),
                 ...answers,
               },
               status: "in_progress",
@@ -359,41 +362,24 @@ case "BACK_TO_SIMULATION":
       };
     }
 
-case "SUBMIT_ACTIVITY_STAGE": {
-  const { frameworkId, stage } = action.payload || {};
+    case "SUBMIT_ACTIVITY_STAGE": {
+      const { frameworkId, stage } = action.payload || {};
 
-  if (!frameworkId || stage !== "practical") {
-    return state;
-  }
+      if (!frameworkId || stage !== "practical") {
+        return state;
+      }
 
-  const currentActivity =
-    state.frameworks.activities[frameworkId] || {};
+      const currentActivity =
+        state.frameworks?.activities?.[frameworkId] || {};
 
-  if (currentActivity.submitted || currentActivity.practicalSubmitted) {
-    return state;
-  }
-
-  return {
-    ...state,
-    frameworks: {
-      ...state.frameworks,
-      activities: {
-        ...state.frameworks.activities,
-        [frameworkId]: {
-          ...currentActivity,
-          practicalSubmitted: true,
-          currentStage: "questions",
-          status: "in_progress",
-        },
-      },
-    },
-  };
-} 
-
-    case "SUBMIT_ACTIVITY": {
-      const { frameworkId, score } = action.payload || {};
-
-      if (!frameworkId) {
+      if (
+        currentActivity.submitted ||
+        currentActivity.practicalSubmitted ||
+        (state.navigation.submittedScreens || []).includes(
+          "frameworkActivities"
+        ) ||
+        (state.timer.expiredBlocks || []).includes("frameworkActivities")
+      ) {
         return state;
       }
 
@@ -404,12 +390,50 @@ case "SUBMIT_ACTIVITY_STAGE": {
           activities: {
             ...state.frameworks.activities,
             [frameworkId]: {
-              ...state.frameworks.activities[frameworkId],
-              status: "submitted",
+              ...currentActivity,
+              practicalSubmitted: true,
+              currentStage: "questions",
+              status: "in_progress",
+            },
+          },
+        },
+      };
+    }
+
+    case "SUBMIT_ACTIVITY": {
+      const { frameworkId, score } = action.payload || {};
+
+      if (
+        typeof frameworkId !== "string" ||
+        !frameworkId.trim()
+      ) {
+        return state;
+      }
+
+      const currentActivity =
+        state.frameworks?.activities?.[frameworkId] || {};
+
+      if (
+        currentActivity.submitted ||
+        (state.navigation.submittedScreens || []).includes(
+          "frameworkActivities"
+        ) ||
+        (state.timer.expiredBlocks || []).includes("frameworkActivities")
+      ) {
+        return state;
+      }
+
+      return {
+        ...state,
+        frameworks: {
+          ...state.frameworks,
+          activities: {
+            ...state.frameworks.activities,
+            [frameworkId]: {
+              ...currentActivity,
               submitted: true,
-              ...(score !== undefined && score !== null
-                ? { score }
-                : {}),
+              status: "submitted",
+              score,
             },
           },
         },
@@ -424,11 +448,8 @@ case "SUBMIT_ACTIVITY_STAGE": {
         return state;
       }
 
-      if (state.timer.currentBlock === blockId) {
-        return state;
-      }
-
       if (
+        state.timer.currentBlock === blockId ||
         (state.timer.expiredBlocks || []).includes(blockId)
       ) {
         return state;
@@ -457,10 +478,10 @@ case "SUBMIT_ACTIVITY_STAGE": {
         return state;
       }
 
-      const expiredBlocks = [
-        ...(state.timer.expiredBlocks || []),
-        blockId,
-      ];
+      const expiredBlocks = addUnique(
+        state.timer.expiredBlocks || [],
+        blockId
+      );
 
       let nextState = {
         ...state,
@@ -481,52 +502,14 @@ case "SUBMIT_ACTIVITY_STAGE": {
           },
           navigation: {
             ...nextState.navigation,
-
-            submittedScreens: (
-              nextState.navigation.submittedScreens || []
-            ).includes("mission1")
-              ? nextState.navigation.submittedScreens
-              : [
-                  ...(nextState.navigation.submittedScreens || []),
-                  "mission1",
-                ],
-
-            completedScreens: (
-              nextState.navigation.completedScreens || []
-            ).includes("mission1")
-              ? nextState.navigation.completedScreens
-              : [
-                  ...(nextState.navigation.completedScreens || []),
-                  "mission1",
-                ],
-          },
-        };
-      }
-
-      // Lock Framework Selection when its timer expires.
-      if (blockId === "frameworkSelection") {
-        nextState = {
-          ...nextState,
-          navigation: {
-            ...nextState.navigation,
-
-            submittedScreens: (
-              nextState.navigation.submittedScreens || []
-            ).includes("frameworkSelection")
-              ? nextState.navigation.submittedScreens
-              : [
-                  ...(nextState.navigation.submittedScreens || []),
-                  "frameworkSelection",
-                ],
-
-            completedScreens: (
-              nextState.navigation.completedScreens || []
-            ).includes("frameworkSelection")
-              ? nextState.navigation.completedScreens
-              : [
-                  ...(nextState.navigation.completedScreens || []),
-                  "frameworkSelection",
-                ],
+            submittedScreens: addUnique(
+              nextState.navigation.submittedScreens || [],
+              "mission1"
+            ),
+            completedScreens: addUnique(
+              nextState.navigation.completedScreens || [],
+              "mission1"
+            ),
           },
         };
       }
@@ -537,18 +520,16 @@ case "SUBMIT_ACTIVITY_STAGE": {
           ...state.frameworks.activities,
         };
 
-        (state.frameworks.selected || []).forEach(
-          (frameworkId) => {
-            const activity = activities[frameworkId] || {};
+        (state.frameworks.selected || []).forEach((frameworkId) => {
+          const activity = activities[frameworkId] || {};
 
-            activities[frameworkId] = {
-              ...activity,
-              answers: activity.answers || {},
-              status: "submitted",
-              submitted: true,
-            };
-          }
-        );
+          activities[frameworkId] = {
+            ...activity,
+            answers: activity.answers || {},
+            status: "submitted",
+            submitted: true,
+          };
+        });
 
         nextState = {
           ...nextState,
@@ -558,24 +539,14 @@ case "SUBMIT_ACTIVITY_STAGE": {
           },
           navigation: {
             ...nextState.navigation,
-
-            submittedScreens: (
-              nextState.navigation.submittedScreens || []
-            ).includes("frameworkActivities")
-              ? nextState.navigation.submittedScreens
-              : [
-                  ...(nextState.navigation.submittedScreens || []),
-                  "frameworkActivities",
-                ],
-
-            completedScreens: (
-              nextState.navigation.completedScreens || []
-            ).includes("frameworkActivities")
-              ? nextState.navigation.completedScreens
-              : [
-                  ...(nextState.navigation.completedScreens || []),
-                  "frameworkActivities",
-                ],
+            submittedScreens: addUnique(
+              nextState.navigation.submittedScreens || [],
+              "frameworkActivities"
+            ),
+            completedScreens: addUnique(
+              nextState.navigation.completedScreens || [],
+              "frameworkActivities"
+            ),
           },
         };
       }
@@ -644,7 +615,8 @@ case "SUBMIT_ACTIVITY_STAGE": {
 
     case "SAVE_ETHICS": {
       if (
-        (state.navigation.submittedScreens || []).includes("ethics")
+        (state.navigation.submittedScreens || []).includes("ethics") ||
+        (state.timer.expiredBlocks || []).includes("ethics")
       ) {
         return state;
       }
@@ -741,13 +713,24 @@ case "SUBMIT_ACTIVITY_STAGE": {
     }
 
     case "SAVE_RESULTS": {
-      const payload = action.payload || {};
+      const resultsAlreadySaved =
+        state.results?.performanceBand != null ||
+        Object.keys(state.results?.scores || {}).length > 0;
+
+      if (
+        !(state.navigation.submittedScreens || []).includes(
+          "finalRationale"
+        ) ||
+        resultsAlreadySaved
+      ) {
+        return state;
+      }
 
       return {
         ...state,
         results: {
           ...state.results,
-          ...payload,
+          ...(action.payload || {}),
         },
       };
     }
@@ -756,4 +739,3 @@ case "SUBMIT_ACTIVITY_STAGE": {
       return state;
   }
 }
-  

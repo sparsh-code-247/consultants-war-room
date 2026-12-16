@@ -78,6 +78,8 @@ function Results() {
   const frameworkFeedback =
     results.frameworkFeedback || results.frameworksFeedback || {};
     const improvementAreas = results.improvementAreas || [];
+    const surpriseEventReview =
+  scores?.mission3?.breakdown?.surpriseEvent || null;
 
   return (
     <PageLayout className="results-page">
@@ -227,10 +229,56 @@ function Results() {
           </div>
 
           <div className="results-improvement-score">
-            {area.percentage}%
-          </div>
+  <strong>{area.percentage}%</strong>
+  <small>
+    {area.score}/{area.maximum} marks
+  </small>
+</div>
         </article>
       ))}
+    </div>
+  </section>
+)}
+
+{surpriseEventReview?.reviewRequired && (
+  <section className="results-review-section">
+    <div className="results-section-heading">
+      <div>
+        <span className="results-eyebrow">FACILITATOR ATTENTION</span>
+        <h2>Surprise Event Review</h2>
+      </div>
+      <span className="results-review-status">
+        REVIEW REQUIRED
+      </span>
+    </div>
+
+    <div className="results-review-card">
+      <p>
+        The team selected a decision outside the automatically
+        approved answers. Review the business justification
+        before finalising the Surprise Event assessment.
+      </p>
+
+      <div className="results-review-detail">
+        <span>Submitted decision</span>
+        <strong>
+          {surpriseEventReview.submittedDecision}
+        </strong>
+      </div>
+
+      <div className="results-review-rationale">
+        <span>Team's justification</span>
+        <p>
+          {surpriseEventReview.submittedRationale}
+        </p>
+      </div>
+
+      <div className="results-review-detail">
+        <span>Automatically awarded marks</span>
+        <strong>
+          {surpriseEventReview.total}/5
+        </strong>
+      </div>
     </div>
   </section>
 )}
@@ -266,10 +314,11 @@ function Results() {
                     </div>
 
                     <div className="results-framework-feedback">
-                      {feedback?.feedback ||
-                        feedback?.summary ||
-                        "Individual framework feedback will appear here after evaluation."}
-                    </div>
+                    {feedback?.feedback ||
+                    feedback?.summary ||
+                    framework.description ||
+                    "Framework activity completed."}
+                   </div>
 
                     <div className="results-framework-score">
                       {typeof feedback?.percentage === "number"
