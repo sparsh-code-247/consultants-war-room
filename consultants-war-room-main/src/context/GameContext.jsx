@@ -5,6 +5,7 @@ import {
   initialGameState,
   screenOrder,
 } from "./gameReducer";
+import { isValidFrameworkSelection } from "../data/frameworkRegistry";
 
 const GameContext = createContext(null);
 
@@ -27,45 +28,56 @@ function isValidGameState(gameState) {
   );
 }
 
+
 function recoverSubmittedScreen(gameState) {
   const currentScreen = gameState.navigation.currentScreen;
   const submittedScreens = gameState.navigation.submittedScreens || [];
 
-  // Nothing to recover if the current screen is not submitted.
-  if (!submittedScreens.includes(currentScreen)) {
-    return gameState;
+  const frameworkSelectionExpired =
+    currentScreen === "frameworkSelection" &&
+    (gameState.timer?.expiredBlocks || []).includes("frameworkSelection");
+
+  if (frameworkSelectionExpired) {
+    const selected = gameState.frameworks?.selected || [];
+
+    const hasCompleteSelection =
+      selected.length === 3 &&
+      new Set(selected).size === 3;
+
+    return {
+      ...gameState,
+      navigation: {
+        ...gameState.navigation,
+        currentScreen: hasCompleteSelection
+          ? "frameworkActivities"
+          : "finalDiagnosis",
+      },
+    };
   }
 
   const currentIndex = screenOrder.indexOf(currentScreen);
 
-  // Do not change the screen if it is not in the registered sequence.
-  if (currentIndex === -1 || currentIndex === screenOrder.length - 1) {
+  if (
+    currentIndex === -1 ||
+    !submittedScreens.includes(currentScreen)
+  ) {
     return gameState;
   }
 
-  const nextScreen = screenOrder[currentIndex + 1];
-
-  // Find the next screen that has not already been submitted.
   const nextUnsubmittedScreen = screenOrder
     .slice(currentIndex + 1)
     .find((screen) => !submittedScreens.includes(screen));
+
+  if (!nextUnsubmittedScreen) return gameState;
 
   return {
     ...gameState,
     navigation: {
       ...gameState.navigation,
-      currentScreen: nextUnsubmittedScreen || nextScreen,
-      visitedScreens: gameState.navigation.visitedScreens.includes(
-        nextUnsubmittedScreen || nextScreen
-      )
-        ? gameState.navigation.visitedScreens
-        : [
-            ...gameState.navigation.visitedScreens,
-            nextUnsubmittedScreen || nextScreen,
-          ],
+      currentScreen: nextUnsubmittedScreen,
     },
   };
-} 
+}
 
 function loadSavedGame() {
   try {
@@ -105,7 +117,8 @@ function loadSavedGame() {
       return initialGameState;
     }
 
-    const restoredGameState = {
+    
+const restoredGameState = {
   ...initialGameState,
   ...savedGameState,
 
@@ -117,18 +130,116 @@ function loadSavedGame() {
   navigation: {
     ...initialGameState.navigation,
     ...savedGameState.navigation,
+    completedScreens: Array.isArray(
+      savedGameState.navigation?.completedScreens
+    )
+      ? savedGameState.navigation.completedScreens
+      : [],
+    visitedScreens: Array.isArray(
+      savedGameState.navigation?.visitedScreens
+    )
+      ? savedGameState.navigation.visitedScreens
+      : ["welcome"],
+    submittedScreens: Array.isArray(
+      savedGameState.navigation?.submittedScreens
+    )
+      ? savedGameState.navigation.submittedScreens
+      : [],
   },
 
   frameworks: {
     ...initialGameState.frameworks,
     ...savedGameState.frameworks,
+    selected: Array.isArray(savedGameState.frameworks?.selected)
+      ? savedGameState.frameworks.selected
+      : [],
+    activities: {
+      ...initialGameState.frameworks.activities,
+      ...(savedGameState.frameworks?.activities || {}),
+    },
+  },
+
+  mission1: {
+    ...initialGameState.mission1,
+    ...(savedGameState.mission1 || {}),
+    clientManagement: {
+      ...initialGameState.mission1.clientManagement,
+      ...(savedGameState.mission1?.clientManagement || {}),
+    },
+  },
+
+  diagnosis: {
+    ...initialGameState.diagnosis,
+    ...(savedGameState.diagnosis || {}),
+    answers: {
+      ...initialGameState.diagnosis.answers,
+      ...(savedGameState.diagnosis?.answers || {}),
+    },
+  },
+
+  boardroom: {
+    ...initialGameState.boardroom,
+    ...(savedGameState.boardroom || {}),
+    budgetAllocations: {
+      ...initialGameState.boardroom.budgetAllocations,
+      ...(savedGameState.boardroom?.budgetAllocations || {}),
+    },
+  },
+
+  challenges: {
+    ...initialGameState.challenges,
+    ...(savedGameState.challenges || {}),
+
+    changeManagement: {
+      ...initialGameState.challenges.changeManagement,
+      ...(savedGameState.challenges?.changeManagement || {}),
+      answers: {
+        ...(savedGameState.challenges?.changeManagement?.answers || {}),
+      },
+    },
+
+    ethicalDilemma: {
+      ...initialGameState.challenges.ethicalDilemma,
+      ...(savedGameState.challenges?.ethicalDilemma || {}),
+      answers: {
+        ...(savedGameState.challenges?.ethicalDilemma?.answers || {}),
+      },
+    },
+
+    surpriseEventAnswers: {
+      ...(savedGameState.challenges?.surpriseEventAnswers || {}),
+    },
+  },
+
+  finalRationale: {
+    ...initialGameState.finalRationale,
+    ...(savedGameState.finalRationale || {}),
+    answers: {
+      ...initialGameState.finalRationale.answers,
+      ...(savedGameState.finalRationale?.answers || {}),
+    },
   },
 
   timer: {
     ...initialGameState.timer,
-    ...savedGameState.timer,
+    ...(savedGameState.timer || {}),
+    expiredBlocks: Array.isArray(
+      savedGameState.timer?.expiredBlocks
+    )
+      ? savedGameState.timer.expiredBlocks
+      : [],
+  },
+
+  results: {
+    ...initialGameState.results,
+    ...(savedGameState.results || {}),
+    scores: {
+      ...initialGameState.results.scores,
+      ...(savedGameState.results?.scores || {}),
+    },
   },
 };
+
 
 return recoverSubmittedScreen(restoredGameState);
 

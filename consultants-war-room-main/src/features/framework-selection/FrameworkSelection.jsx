@@ -3,7 +3,11 @@ import { useGame } from "../../context/GameContext";
 import PageLayout from "../../components/layout/PageLayout";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import StatusBadge from "../../components/common/StatusBadge";
-import { frameworkRegistry } from "../../data/frameworkRegistry";
+import {
+  frameworkRegistry,
+  frameworkStages,
+  isValidFrameworkSelection,
+} from "../../data/frameworkRegistry";
 import { useTimer } from "../../hooks/useTimer";
 import "./FrameworkSelection.css";
 
@@ -11,7 +15,6 @@ function FrameworkSelection() {
   const { gameState, dispatch } = useGame();
 
   const selectedFrameworks = gameState.frameworks.selected || [];
-  const selectionLimit = 3;
 
   const timerData = useTimer("frameworkSelection", 60);
 
@@ -22,6 +25,9 @@ function FrameworkSelection() {
   const isTimeUp =
     timerData.isExpired ||
     gameState.timer?.timeUpBlock === "frameworkSelection";
+
+  const isSelectionComplete =
+    isValidFrameworkSelection(selectedFrameworks);
 
   function toggleFramework(frameworkId) {
     if (isSubmitted || isTimeUp) return;
@@ -38,7 +44,19 @@ function FrameworkSelection() {
       return;
     }
 
-    if (selectedFrameworks.length >= selectionLimit) return;
+    const framework = frameworkRegistry.find(
+      (item) => item.id === frameworkId
+    );
+
+    if (!framework) return;
+
+    const alreadySelectedInStage = selectedFrameworks.some(
+      (id) =>
+        frameworkRegistry.find((item) => item.id === id)?.stageId ===
+        framework.stageId
+    );
+
+    if (alreadySelectedInStage) return;
 
     dispatch({
       type: "SELECT_FRAMEWORKS",
@@ -48,8 +66,7 @@ function FrameworkSelection() {
 
   function continueManually() {
     if (
-      selectedFrameworks.length < 2 ||
-      selectedFrameworks.length > 3 ||
+      !isSelectionComplete ||
       isSubmitted ||
       isTimeUp
     ) {
@@ -68,23 +85,28 @@ function FrameworkSelection() {
   }
 
   function continueAfterTimeout() {
-  if (!isTimeUp || isSubmitted) return;
+    if (!isTimeUp || isSubmitted) return;
 
-  dispatch({
-    type: "SUBMIT_SCREEN",
-    payload: "frameworkSelection",
-  });
+    dispatch({
+      type: "SUBMIT_SCREEN",
+      payload: "frameworkSelection",
+    });
 
-  const nextScreen =
-    selectedFrameworks.length >= 2
-      ? "frameworkActivities"
-      : "finalDiagnosis";
+    dispatch({
+      type: "SET_SCREEN",
+      payload: isSelectionComplete
+        ? "frameworkActivities"
+        : "finalDiagnosis",
+    });
+  }
 
-  dispatch({
-    type: "SET_SCREEN",
-    payload: nextScreen,
-  });
-}
+  function getStageSelection(stageId) {
+    return selectedFrameworks.some(
+      (id) =>
+        frameworkRegistry.find((item) => item.id === id)?.stageId ===
+        stageId
+    );
+  }
 
   return (
     <PageLayout className="framework-selection-page">
@@ -103,8 +125,9 @@ function FrameworkSelection() {
 
             <p>
               RetailMax has several interconnected business challenges.
-              Select the frameworks your team believes will help investigate
-              the evidence and build a strong diagnosis.
+              Select one framework from each stage to structure the
+              problem, diagnose its causes and develop an implementation
+              approach.
             </p>
           </div>
 
@@ -117,17 +140,23 @@ function FrameworkSelection() {
             </strong>
 
             <p>
-              {selectedFrameworks.length < 2
-                ? "Choose at least two frameworks."
-                : selectedFrameworks.length === 2
-                  ? "You can select one more framework."
-                  : "Your selection is complete."}
+              {isSelectionComplete
+                ? "All three stages are covered."
+                : `${frameworkStages.filter(
+                    (stage) => getStageSelection(stage.id)
+                  ).length} of 3 stages completed.`}
             </p>
 
             <div className="framework-selection-progress">
               <span
                 style={{
-                  width: `${(selectedFrameworks.length / 3) * 100}%`,
+                  width: `${
+                    (frameworkStages.filter((stage) =>
+                      getStageSelection(stage.id)
+                    ).length /
+                      3) *
+                    100
+                  }%`,
                 }}
               />
             </div>
@@ -140,11 +169,12 @@ function FrameworkSelection() {
               MAKE YOUR DECISION
             </span>
 
-            <h2>Select 2–3 frameworks</h2>
+            <h2>Select one framework from each stage</h2>
 
             <p>
-              Consider relevance to the client's situation and how the
-              frameworks can complement one another.
+              Choose the framework that best fits each stage of the
+              consulting process. You must select exactly three
+              frameworks in total.
             </p>
           </div>
 
@@ -172,9 +202,9 @@ function FrameworkSelection() {
             <strong>Time's Up!</strong>
             <span>
               Your framework selection has been locked.
-              {selectedFrameworks.length < 2
-                ? " You selected fewer than two frameworks. You will proceed directly to Final Diagnosis."
-                : " Your saved selection will be used for the Activities."}
+              {isSelectionComplete
+                ? " All three stages are covered. You will proceed to the Framework Activities."
+                : " Your selection is incomplete. You will skip the Framework Activities and proceed directly to Final Diagnosis. Framework application marks will not be awarded."}
             </span>
 
             <div style={{ marginTop: "16px" }}>
@@ -185,77 +215,111 @@ function FrameworkSelection() {
           </div>
         )}
 
-        <section className="framework-selection-grid">
-          {frameworkRegistry.map((framework, index) => {
-            const isSelected = selectedFrameworks.includes(
-              framework.id
-            );
+        {frameworkStages.map((stage) => {
+          const stageFrameworks = frameworkRegistry.filter(
+            (framework) => framework.stageId === stage.id
+          );
 
-            const isLimitReached =
-              selectedFrameworks.length >= selectionLimit;
+          const stageHasSelection = getStageSelection(stage.id);
 
-            return (
-              <button
-                type="button"
-                key={framework.id}
-                className={`framework-choice-card ${
-                  isSelected ? "selected" : ""
-                }`}
-                onClick={() => toggleFramework(framework.id)}
-                aria-pressed={isSelected}
-                disabled={
-                  isSubmitted ||
-                  isTimeUp ||
-                  (!isSelected && isLimitReached)
-                }
-              >
-                <div className="framework-choice-top">
-                  <span className="framework-choice-number">
-                    {String(index + 1).padStart(2, "0")}
+          return (
+            <section
+              className="framework-selection-stage"
+              key={stage.id}
+            >
+              <div className="framework-selection-stage-heading">
+                <div>
+                  <span className="framework-eyebrow">
+                    STAGE {stage.order}
                   </span>
 
-                  <span className="framework-choice-indicator">
-                    {isSelected ? "Selected" : "Select"}
-                  </span>
+                  <h2>{stage.title}</h2>
+                  <p>{stage.description}</p>
                 </div>
 
-                <h3>{framework.name}</h3>
-
-                <span className="framework-choice-fullname">
-                  {framework.fullName}
+                <span
+                  className={`framework-stage-status ${
+                    stageHasSelection ? "complete" : ""
+                  }`}
+                >
+                  {stageHasSelection ? "Selected" : "Choose one"}
                 </span>
+              </div>
 
-                <p>{framework.description}</p>
-              </button>
-            );
-          })}
-        </section>
+              <div className="framework-selection-grid">
+                {stageFrameworks.map((framework) => {
+                  const isSelected = selectedFrameworks.includes(
+                    framework.id
+                  );
+
+                  const stageAlreadySelected =
+                    stageHasSelection && !isSelected;
+
+                  return (
+                    <button
+                      type="button"
+                      key={framework.id}
+                      className={`framework-choice-card ${
+                        isSelected ? "selected" : ""
+                      }`}
+                      onClick={() =>
+                        toggleFramework(framework.id)
+                      }
+                      aria-pressed={isSelected}
+                      disabled={
+                        isSubmitted ||
+                        isTimeUp ||
+                        stageAlreadySelected
+                      }
+                    >
+                      <div className="framework-choice-top">
+                        <span className="framework-choice-number">
+                          {String(
+                            frameworkRegistry.findIndex(
+                              (item) => item.id === framework.id
+                            ) + 1
+                          ).padStart(2, "0")}
+                        </span>
+
+                        <span className="framework-choice-indicator">
+                          {isSelected ? "Selected" : "Select"}
+                        </span>
+                      </div>
+
+                      <h3>{framework.name}</h3>
+
+                      <span className="framework-choice-fullname">
+                        {framework.fullName}
+                      </span>
+
+                      <p>{framework.description}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
 
         <footer className="framework-selection-footer">
           <div>
             <strong>
-              {selectedFrameworks.length === 0
-                ? "Your toolkit is waiting."
-                : `${selectedFrameworks.length} framework${
-                    selectedFrameworks.length === 1 ? "" : "s"
-                  } selected`}
+              {isSelectionComplete
+                ? "Your consulting toolkit is complete."
+                : "Complete all three stages."}
             </strong>
 
             <p>
               {isSubmitted || isTimeUp
                 ? "Your selection can no longer be changed."
-                : "Your choices are saved as you make them. You can change them until you continue."}
+                : "You can change your choice within a stage until you continue."}
             </p>
           </div>
 
           {!isTimeUp && (
             <PrimaryButton
               onClick={continueManually}
-              disabled={
-                selectedFrameworks.length < 2 ||
-                isSubmitted ||
-                timerData.isExpired
-              }
+              disabled={!isSelectionComplete || isSubmitted}
             >
               Continue to Activities
             </PrimaryButton>

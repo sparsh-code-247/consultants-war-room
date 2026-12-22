@@ -1,4 +1,7 @@
-import { frameworkRegistry } from "../../data/frameworkRegistry.js";
+import {
+  frameworkRegistry,
+  isValidFrameworkSelection,
+} from "../../data/frameworkRegistry.js";
 
 import { scoreMission1 as scoreMission1Key } from "../../data/answer-keys/mission1.key.js";
 import { scoreResponse as scoreDiagnosis } from "../../data/answer-keys/finalDiagnosis.key.js";
@@ -170,12 +173,15 @@ export function scoreMission2(gameState = {}) {
         ) / frameworkScores.length
       : 0;
 
-  const frameworkSelectionTimedOut = (
+const frameworkSelectionTimedOut = (
   gameState.timer?.expiredBlocks || []
 ).includes("frameworkSelection");
 
+const hasValidFrameworkSelection =
+  isValidFrameworkSelection(selectedFrameworks);
+
 const toolkitApplication =
-  frameworkSelectionTimedOut && selectedFrameworks.length < 2
+  frameworkSelectionTimedOut && !hasValidFrameworkSelection
     ? 0
     : roundScore(
         (averageFrameworkPercentage / 100) * 24

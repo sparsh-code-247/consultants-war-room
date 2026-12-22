@@ -1,4 +1,8 @@
-
+import { isValidFrameworkSelection } from "../data/frameworkRegistry.js";
+import {
+  frameworkRegistry,
+  isValidFrameworkSelection,
+} from "../data/frameworkRegistry.js";
 export const initialGameState = {
   session: {
     schemaVersion: 1,
@@ -10,11 +14,12 @@ export const initialGameState = {
   },
 
   navigation: {
-    currentScreen: "welcome",
-    completedScreens: [],
-    visitedScreens: ["welcome"],
-    submittedScreens: [],
-  },
+  currentScreen: "welcome",
+  completedScreens: [],
+  visitedScreens: ["welcome"],
+  submittedScreens: [],
+  homeReturnScreen: null,
+},
 
   frameworks: {
     selected: [],
@@ -90,8 +95,57 @@ function addUnique(items = [], value) {
   return items.includes(value) ? items : [...items, value];
 }
 
+
+
 export function gameReducer(state, action) {
   switch (action.type) {
+
+case "RESUME_SESSION": {
+  const returnScreen = state.navigation?.homeReturnScreen;
+
+  if (!returnScreen || !screenOrder.includes(returnScreen)) {
+    return state;
+  }
+
+  return {
+    ...state,
+    navigation: {
+      ...state.navigation,
+      currentScreen: returnScreen,
+      homeReturnScreen: null,
+      visitedScreens: state.navigation.visitedScreens.includes(returnScreen)
+        ? state.navigation.visitedScreens
+        : [...state.navigation.visitedScreens, returnScreen],
+    },
+  };
+}
+
+case "RETURN_TO_WELCOME": {
+  const currentScreen = state.navigation.currentScreen;
+
+  const returnScreen = [
+    "evidenceDossier",
+    "caseFile",
+  ].includes(currentScreen)
+    ? state.navigation.referenceReturnScreen || "clientBriefing"
+    : currentScreen;
+
+  if (!returnScreen || returnScreen === "welcome") {
+    return state;
+  }
+
+  return {
+    ...state,
+    navigation: {
+      ...state.navigation,
+      currentScreen: "welcome",
+      homeReturnScreen: returnScreen,
+      referenceMode: false,
+      referenceReturnScreen: null,
+    },
+  };
+}
+
     case "RESET_GAME":
       return {
         ...initialGameState,
@@ -178,95 +232,191 @@ export function gameReducer(state, action) {
         },
       };
 
-    case "SET_SCREEN": {
-      const nextScreen = action.payload;
+    
+case "SET_SCREEN": {
+  const nextScreen = screenOrder[currentIndex + 1];
 
-      const navigation = {
-        completedScreens: [],
-        visitedScreens: [],
-        submittedScreens: [],
-        ...state.navigation,
-      };
+// Find the next screen that has not already been submitted.
+const nextUnsubmittedScreen = screenOrder
+  .slice(currentIndex + 1)
+  .find((screen) => !submittedScreens.includes(screen));
 
-      const currentIndex = navigationOrder.indexOf(
-        navigation.currentScreen
-      );
-      const nextIndex = navigationOrder.indexOf(nextScreen);
+  const navigation = {
+    completedScreens: [],
+    visitedScreens: [],
+    submittedScreens: [],
+    ...state.navigation,
+  };
 
-      if (nextIndex === -1) {
-        return state;
-      }
+  const currentScreen = navigation.currentScreen;
 
-      if (navigation.submittedScreens.includes(nextScreen)) {
-        return state;
-      }
+  const currentIndex = screenOrder.indexOf(currentScreen);
+  const nextIndex = screenOrder.indexOf(nextScreen);
 
-      const isReturningHome = nextScreen === "welcome";
-      const isPreviouslyVisited =
-        navigation.visitedScreens.includes(nextScreen);
-      const isNextScreen = nextIndex === currentIndex + 1;
+  if (nextIndex === -1 || currentScreen === nextScreen) {
+    return state;
+  }
 
-      const isApprovedTimeoutSkip =
-        navigation.currentScreen === "frameworkSelection" &&
-        nextScreen === "finalDiagnosis" &&
-        (state.timer?.expiredBlocks || []).includes(
-          "frameworkSelection"
-        );
+  // Submitted screens cannot be reopened.
+  if (navigation.submittedScreens.includes(nextScreen)) {
+    return state;
+  }
 
-      if (
-        !isReturningHome &&
-        !isPreviouslyVisited &&
-        !isNextScreen &&
-        !isApprovedTimeoutSkip
-      ) {
-        return state;
-      }
+  const isReturningHome = nextScreen === "welcome";
 
-      return {
-        ...state,
-        navigation: {
-          ...navigation,
-          currentScreen: nextScreen,
-          visitedScreens: isPreviouslyVisited
-            ? navigation.visitedScreens
-            : [...navigation.visitedScreens, nextScreen],
-          completedScreens: addUnique(
-            navigation.completedScreens,
-            navigation.currentScreen
-          ),
-        },
-      };
-    }
+  const isPreviouslyVisited =
+    navigation.visitedScreens.includes(nextScreen);
+
+  const isNextScreen = nextIndex === currentIndex + 1;
+
+  const isApprovedTimeoutSkip =
+    currentScreen === "frameworkSelection" &&
+    nextScreen === "finalDiagnosis" &&
+    (state.timer.expiredBlocks || []).includes(
+      "frameworkSelection"
+    );
+
+  // Screens that do not require a formal submission action.
+  const screensWithoutSubmission = [
+    "welcome",
+    "teamSetup",
+    "clientBriefing",
+    "evidenceDossier",
+    "mission2Intro",
+  ];
+
+  const currentScreenSubmitted =
+    navigation.submittedScreens.includes(currentScreen);
+
+  // Framework activities use individual activity submissions.
+  const selectedFrameworks = state.frameworks?.selected || [];
+
+  const allFrameworkActivitiesSubmitted =
+    selectedFrameworks.length === 3 &&
+    selectedFrameworks.every(
+      (frameworkId) =>
+        state.frameworks?.activities?.[frameworkId]?.submitted === true
+    );
+
+  const frameworkActivitiesExpired = (
+    state.timer?.expiredBlocks || []
+  ).includes("frameworkActivities");
+
+  const canLeaveFrameworkActivities =
+    currentScreen === "frameworkActivities" &&
+    nextScreen === "finalDiagnosis" &&
+    (
+      allFrameworkActivitiesSubmitted ||
+      frameworkActivitiesExpired
+    );
+
+  // Block forward progression when the current screen
+  // requires submission but has not been submitted.
+  if (
+    nextIndex > currentIndex &&
+    !screensWithoutSubmission.includes(currentScreen) &&
+    !currentScreenSubmitted &&
+    !canLeaveFrameworkActivities &&
+    !isApprovedTimeoutSkip
+  ) {
+    return state;
+  }
+
+  // Only sequential progression, approved timeout skips,
+  // and returns to previously visited screens are permitted.
+  if (
+    !isReturningHome &&
+    !isPreviouslyVisited &&
+    !isNextScreen &&
+    !isApprovedTimeoutSkip
+  ) {
+    return state;
+  }
+
+  return {
+    ...state,
+    navigation: {
+      ...navigation,
+      currentScreen: nextScreen,
+
+      visitedScreens: isPreviouslyVisited
+        ? navigation.visitedScreens
+        : [...navigation.visitedScreens, nextScreen],
+
+      completedScreens: navigation.completedScreens.includes(
+        currentScreen
+      )
+        ? navigation.completedScreens
+        : [...navigation.completedScreens, currentScreen],
+    },
+  };
+}
 
     case "SELECT_FRAMEWORKS": {
-      const selected = action.payload;
+  const selected = action.payload;
 
-      if (
-        !Array.isArray(selected) ||
-        selected.length > 3 ||
-        new Set(selected).size !== selected.length
-      ) {
-        return state;
-      }
+  if (
+    !Array.isArray(selected) ||
+    selected.length > 3 ||
+    new Set(selected).size !== selected.length
+  ) {
+    return state;
+  }
 
-      if (
-        (state.navigation.submittedScreens || []).includes(
-          "frameworkSelection"
-        ) ||
-        (state.timer.expiredBlocks || []).includes("frameworkSelection")
-      ) {
-        return state;
-      }
+  const selectedFrameworks = selected.map((id) =>
+    frameworkRegistry.find((framework) => framework.id === id)
+  );
 
-      return {
-        ...state,
-        frameworks: {
-          ...state.frameworks,
-          selected,
-        },
-      };
-    }
+  if (selectedFrameworks.some((framework) => !framework)) {
+    return state;
+  }
 
+  const selectedStages = selectedFrameworks.map(
+    (framework) => framework.stageId
+  );
+
+  if (new Set(selectedStages).size !== selectedStages.length) {
+    return state;
+  }
+
+  if (
+    (state.navigation.submittedScreens || []).includes(
+      "frameworkSelection"
+    ) ||
+    (state.timer.expiredBlocks || []).includes("frameworkSelection")
+  ) {
+    return state;
+  }
+
+  const stageOrder = {
+  identify: 1,
+  diagnose: 2,
+  implement: 3,
+};
+
+const orderedSelection = [...selected].sort((a, b) => {
+  const frameworkA = frameworkRegistry.find(
+    (framework) => framework.id === a
+  );
+
+  const frameworkB = frameworkRegistry.find(
+    (framework) => framework.id === b
+  );
+
+  return (
+    stageOrder[frameworkA.stageId] -
+    stageOrder[frameworkB.stageId]
+  );
+});
+
+return {
+  ...state,
+  frameworks: {
+    ...state.frameworks,
+    selected: orderedSelection,
+  },
+};
+}
     case "SAVE_DIAGNOSIS_ANSWERS": {
       if (
         (state.navigation.submittedScreens || []).includes(
