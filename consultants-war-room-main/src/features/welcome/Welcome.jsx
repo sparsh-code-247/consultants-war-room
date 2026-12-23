@@ -216,7 +216,7 @@ function startSelectedRun(mode) {
       >
         <span>
           <strong>Start New Case</strong>
-          <small>Receive a randomly assigned case from the five available.</small>
+          <small>Receive a different case from the other four available.</small>
         </span>
         <span aria-hidden="true">→</span>
       </button>
