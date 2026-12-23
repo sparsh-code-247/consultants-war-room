@@ -4,6 +4,7 @@ import PageLayout from "../../components/layout/PageLayout";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import StatusBadge from "../../components/common/StatusBadge";
 import "./Welcome.css";
+import { scenarioIds } from "../../data/scenarioRegistry";
 
 function Welcome() {
   const { gameState, dispatch } = useGame();
@@ -30,9 +31,25 @@ function enterWarRoom() {
 }
 
 function startSelectedRun(mode) {
+  const previousScenarioId = gameState.session.scenarioId;
+
+  const availableScenarios = scenarioIds.filter(
+    (id) => id !== previousScenarioId
+  );
+
+  const scenarioId =
+    mode === "new"
+      ? availableScenarios[
+          Math.floor(Math.random() * availableScenarios.length)
+        ]
+      : previousScenarioId;
+
   dispatch({
     type: "RESTART_SESSION",
-    payload: mode,
+    payload: {
+      mode,
+      scenarioId,
+    },
   });
 
   setShowRestartOptions(false);

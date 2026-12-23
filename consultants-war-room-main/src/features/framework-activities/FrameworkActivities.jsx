@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useGame } from "../../context/GameContext";
 import { frameworkRegistry } from "../../data/frameworkRegistry";
 import PageLayout from "../../components/layout/PageLayout";
@@ -98,6 +97,7 @@ function FrameworkActivities() {
 
   const [activeFrameworkIndex, setActiveFrameworkIndex] = useState(0);
   const [validationError, setValidationError] = useState("");
+  const [showTimeUp, setShowTimeUp] = useState(false);
 
   const currentFramework = frameworks[activeFrameworkIndex];
   const currentFrameworkId = currentFramework?.id;
@@ -128,6 +128,11 @@ const currentProgress = currentProgressConfig?.getProgress
 const stageIsComplete = currentProgress?.completed === true;
 
   const isLocked = isSubmitted || timerData.isExpired;
+  useEffect(() => {
+  if (timerData.isExpired) {
+    setShowTimeUp(true);
+  }
+}, [timerData.isExpired]);
 
   const practicalLocked = isLocked || practicalSubmitted;
 
@@ -270,6 +275,31 @@ if (frameworks.length === 0) {
   return (
     <PageLayout>
       <main className="framework-activities-page">
+        {showTimeUp && (
+  <div className="fa-timeup-overlay">
+    <div className="fa-timeup-card">
+      <span>TIME EXPIRED</span>
+      <h2>Framework activities completed.</h2>
+      <p>
+        Your saved responses have been submitted.
+        Unfinished activities have received the applicable
+        automatic score. Continue to your final diagnosis.
+      </p>
+      <button
+        type="button"
+        className="fa-primary-button"
+        onClick={() =>
+          dispatch({
+            type: "SET_SCREEN",
+            payload: "finalDiagnosis",
+          })
+        }
+      >
+        Continue to Final Diagnosis
+      </button>
+    </div>
+  </div>
+)}
         <h1>No frameworks selected</h1>
         <p>
           No frameworks were selected before the timer expired.

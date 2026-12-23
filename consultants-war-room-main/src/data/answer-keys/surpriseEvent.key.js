@@ -131,6 +131,9 @@ function matchesAllGroups(text, groups = []) {
   return groups.every((group) => matchesAny(text, group));
 }
 
+
+
+
 export function scoreResponse(answers = {}, eventId) {
   const key = EVENT_ANSWER_KEY[eventId];
 
@@ -140,54 +143,40 @@ export function scoreResponse(answers = {}, eventId) {
       rationale: 0,
       total: 0,
       maximum: 5,
-      reviewRequired: false,
     };
   }
 
-  const submittedDecision = String(answers.decision || "").toUpperCase();
+  const submittedDecision = String(
+    answers.decision || ""
+  ).toUpperCase();
+
   const rationaleText = normalise(answers.rationale);
 
   const rationale =
     (matchesAny(rationaleText, key.rationaleConcepts) ? 1 : 0) +
     (matchesAny(rationaleText, key.stakeholderConcepts) ? 1 : 0);
 
-  const isPrimaryDecision = submittedDecision === key.decision;
+  const isPrimaryDecision =
+    submittedDecision === key.decision;
+
   const isApprovedAlternative =
     submittedDecision === key.alternativeDecision;
 
   const alternativeIsDefensible =
     isApprovedAlternative &&
-    matchesAllGroups(rationaleText, key.alternativeGroups);
+    matchesAllGroups(
+      rationaleText,
+      key.alternativeGroups
+    );
 
   const decision =
     isPrimaryDecision || alternativeIsDefensible ? 3 : 0;
-
-  const wordCount = rationaleText
-    ? rationaleText.split(" ").filter(Boolean).length
-    : 0;
-
-  const substantialRationale =
-    rationaleText.length >= 40 && wordCount >= 7;
-
-  const isValidOption = ["A", "B", "C", "D"].includes(
-    submittedDecision
-  );
-
-  const reviewRequired =
-    isValidOption &&
-    !isPrimaryDecision &&
-    !alternativeIsDefensible &&
-    substantialRationale;
 
   return {
     decision,
     rationale,
     total: decision + rationale,
     maximum: 5,
-    reviewRequired,
-    reviewReason: reviewRequired
-      ? "The team selected a non-standard decision and provided a substantial rationale. Facilitator evaluation is required."
-      : null,
     submittedDecision,
     submittedRationale: answers.rationale || "",
   };

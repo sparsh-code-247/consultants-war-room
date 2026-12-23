@@ -1,175 +1,362 @@
 
-const EVENT_ANSWER_KEY = {
+import { useEffect, useState } from "react";
+import { useGame } from "../../context/GameContext";
+import PageLayout from "../../components/layout/PageLayout";
+import PrimaryButton from "../../components/common/PrimaryButton";
+import { useTimer } from "../../hooks/useTimer";
+import "./SurpriseEvent.css";
+
+const EVENTS = {
   budgetShock: {
-    decision: "B",
-    alternativeDecisions: {
-      A: [
-        /\bresults?\b/,
-        /\bfunding\b|\bbudget\b/,
-        /\bcritical\b|\bpriority\b|\bhigh[- ]value\b/,
-      ],
-    },
-    rationaleConcepts: [
-      /\bprioriti[sz]/,
-      /\bhigh(?:est)?[- ]value\b/,
-      /\bimpact\b/,
-      /\bphase\b/,
-      /\bdefer\b/,
-      /\btrade[- ]?off/,
-      /\bcritical initiatives\b/,
-    ],
-    stakeholderConcepts: [
-      /\bstakeholder/,
-      /\bleadership/,
-      /\bcommunicat/,
-      /\bexpectation/,
-      /\bresource/,
-      /\bbudget/,
-      /\bfinancial/,
+    title: "Budget Shock",
+    situation:
+      "RetailMax's approved transformation budget has suddenly been reduced from ₹5 crore to ₹3 crore. Your team must reconsider its investment priorities without losing sight of the most important business outcomes.",
+    question: "How should your team respond?",
+    options: [
+      {
+        id: "A",
+        text: "Continue with the existing plan and request additional funding to cover the shortfall.",
+      },
+      {
+        id: "B",
+        text: "Reassess priorities, protect the highest-value initiatives and phase or defer lower-impact activities.",
+      },
+      {
+        id: "C",
+        text: "Reduce the budget allocated to every initiative proportionally.",
+      },
+      {
+        id: "D",
+        text: "Pause all initiatives until the original budget can be restored.",
+      },
     ],
   },
 
   competitiveThreat: {
-    decision: "D",
-    alternativeDecisions: {
-      A: [
-        /\bmargin\b|\bprofit/,
-        /\bcost\b|\bfinancial/,
-        /\bcustomer\b|\bprice[- ]sensitivity\b|\belasticity\b/,
-      ],
-    },
-    rationaleConcepts: [
-      /\bsegment/,
-      /\btargeted\b/,
-      /\bcustomer/,
-      /\bcompetit/,
-      /\bmarket/,
-      /\bdemand/,
-    ],
-    stakeholderConcepts: [
-      /\bmargin/,
-      /\bprofit/,
-      /\bcost/,
-      /\bvalue/,
-      /\bpricing/,
-      /\bposition/,
-      /\bdifferentiat/,
+    title: "Competitive Threat",
+    situation:
+      "A major competitor has entered the market with prices approximately 20% lower than RetailMax's. The leadership team wants an immediate response to protect market share.",
+    question: "What should your team recommend?",
+    options: [
+      {
+        id: "A",
+        text: "Match the competitor's prices across all products to prevent customer losses.",
+      },
+      {
+        id: "B",
+        text: "Increase promotional spending while maintaining existing prices.",
+      },
+      {
+        id: "C",
+        text: "Wait until the next quarterly results before making any changes.",
+      },
+      {
+        id: "D",
+        text: "Assess customer segments, margins and the competitive offer before developing a targeted response.",
+      },
     ],
   },
 
   employeeCrisis: {
-    decision: "A",
-    alternativeDecisions: {
-      C: [
-        /\btemporary\b|\bshort[- ]term\b/,
-        /\bretain\b|\bretention\b|\bcontinuity\b/,
-        /\bconcern\b|\bfeedback\b|\broot cause\b|\bunderstand\b/,
-      ],
-    },
-    rationaleConcepts: [
-      /\bengag/,
-      /\bconsult/,
-      /\blisten/,
-      /\bunderstand/,
-      /\bconcern/,
-      /\bfeedback/,
-      /\bresistance/,
-    ],
-    stakeholderConcepts: [
-      /\bretain/,
-      /\bretention/,
-      /\bcontinuity/,
-      /\bknowledge/,
-      /\bworkforce/,
-      /\bemployee/,
-      /\boperat/,
-      /\btraining/,
+    title: "Employee Crisis",
+    situation:
+      "Approximately 50% of RetailMax's warehouse employees have threatened to resign. They are concerned about the proposed technology changes and their impact on existing roles.",
+    question: "How should your team address the situation?",
+    options: [
+      {
+        id: "A",
+        text: "Engage employees and managers, understand the resistance and develop a retention and operational continuity plan.",
+      },
+      {
+        id: "B",
+        text: "Accelerate recruitment to replace employees who may resign.",
+      },
+      {
+        id: "C",
+        text: "Introduce temporary financial incentives to encourage employees to stay.",
+      },
+      {
+        id: "D",
+        text: "Delay all technology changes until employee concerns disappear.",
+      },
     ],
   },
 
   clientConflict: {
-    decision: "C",
-    alternativeDecisions: {
-      D: [
-        /\bconcern\b|\bdisagreement\b/,
-        /\bevidence\b|\breassess\b|\brevisit\b/,
-        /\bgovernance\b|\bescalat\b|\bsenior leadership\b/,
-      ],
-    },
-    rationaleConcepts: [
-      /\bconcern/,
-      /\bunderstand/,
-      /\brevisit/,
-      /\breassess/,
-      /\bevidence/,
-      /\bfeedback/,
-      /\btrade[- ]?off/,
-    ],
-    stakeholderConcepts: [
-      /\balternative/,
-      /\boption/,
-      /\btransparent/,
-      /\btrust/,
-      /\bcommunicat/,
-      /\bbenefit/,
-      /\brisk/,
-      /\bimpact/,
+    title: "The Leadership Deadlock",
+    situation:
+      "The CEO has rejected your team's recommendation, arguing that its benefits are uncertain and the operational disruption is unaffordable. The team must decide how to handle the disagreement.",
+    question: "What should your team do next?",
+    options: [
+      {
+        id: "A",
+        text: "Defend the original recommendation and insist that the CEO follow the proposed strategy.",
+      },
+      {
+        id: "B",
+        text: "Withdraw the recommendation and follow the CEO's preferred direction.",
+      },
+      {
+        id: "C",
+        text: "Understand the CEO's concerns, revisit the evidence and present alternative approaches with their respective trade-offs.",
+      },
+      {
+        id: "D",
+        text: "Escalate the disagreement to other senior leaders immediately.",
+      },
     ],
   },
 };
 
-function normalise(value) {
-  return String(value || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+const EVENT_IDS = Object.keys(EVENTS);
 
-function matchesAny(text, patterns) {
-  return patterns.some((pattern) => pattern.test(text));
-}
+function SurpriseEvent() {
+  const { gameState, dispatch } = useGame();
 
-function matchesAll(text, patterns) {
-  return patterns.every((pattern) => pattern.test(text));
-}
+  const eventId = gameState.challenges?.surpriseEventId;
 
-export function scoreResponse(answers = {}, eventId) {
-  const key = EVENT_ANSWER_KEY[eventId];
+  const savedAnswers =
+    gameState.challenges?.surpriseEventAnswers || {};
 
-  if (!key) {
-    return {
-      decision: 0,
-      rationale: 0,
-      total: 0,
-      maximum: 5,
-    };
+  const isLocked = (
+    gameState.navigation.submittedScreens || []
+  ).includes("surpriseEvent");
+
+  const [decision, setDecision] = useState(
+    savedAnswers.decision || ""
+  );
+
+  const [rationale, setRationale] = useState(
+    savedAnswers.rationale || ""
+  );
+
+  const [showTimeUp, setShowTimeUp] = useState(false);
+
+  const {
+    formattedTime,
+    isWarning,
+    isExpired,
+  } = useTimer("surpriseEvent", 60);
+
+  useEffect(() => {
+    if (!eventId) {
+      const selectedEvent =
+        EVENT_IDS[Math.floor(Math.random() * EVENT_IDS.length)];
+
+      dispatch({
+        type: "ASSIGN_SURPRISE_EVENT",
+        payload: selectedEvent,
+      });
+    }
+  }, [eventId, dispatch]);
+
+  useEffect(() => {
+    if (isExpired && !isLocked) {
+      setShowTimeUp(true);
+    }
+  }, [isExpired, isLocked]);
+
+  const event = EVENTS[eventId];
+
+  function saveAnswers(nextDecision, nextRationale) {
+    if (isLocked || isExpired) return;
+
+    dispatch({
+      type: "SAVE_SURPRISE_EVENT",
+      payload: {
+        decision: nextDecision,
+        rationale: nextRationale,
+      },
+    });
   }
 
-  const selectedDecision = answers.decision;
-  const rationaleText = normalise(answers.rationale);
+  function handleDecisionChange(optionId) {
+    if (isLocked || isExpired) return;
 
-  const isPrimaryDecision =
-    selectedDecision === key.decision;
+    setDecision(optionId);
+    saveAnswers(optionId, rationale);
+  }
 
-  const alternativeCriteria =
-    key.alternativeDecisions?.[selectedDecision];
+  function handleRationaleChange(value) {
+    if (isLocked || isExpired) return;
 
-  const isDefensibleAlternative =
-    Boolean(alternativeCriteria) &&
-    matchesAll(rationaleText, alternativeCriteria);
+    setRationale(value);
+    saveAnswers(decision, value);
+  }
 
-  const decision =
-    isPrimaryDecision || isDefensibleAlternative ? 3 : 0;
+  function handleSubmit() {
+    if (isLocked) return;
 
-  const rationale =
-    (matchesAny(rationaleText, key.rationaleConcepts) ? 1 : 0) +
-    (matchesAny(rationaleText, key.stakeholderConcepts) ? 1 : 0);
+    if (!isExpired) {
+      dispatch({
+        type: "SAVE_SURPRISE_EVENT",
+        payload: {
+          decision,
+          rationale,
+        },
+      });
+    }
 
-  return {
-    decision,
-    rationale,
-    total: decision + rationale,
-    maximum: 5,
-  };
+    dispatch({
+      type: "SUBMIT_SCREEN",
+      payload: "surpriseEvent",
+    });
+
+    dispatch({
+      type: "SET_SCREEN",
+      payload: "finalRationale",
+    });
+  }
+
+  if (!event) {
+    return (
+      <PageLayout className="surprise-event-page">
+        <main className="surprise-event-container">
+          <p>Preparing your unexpected challenge...</p>
+        </main>
+      </PageLayout>
+    );
+  }
+
+  return (
+    <PageLayout className="surprise-event-page">
+      <main className="surprise-event-container">
+        <header className="surprise-event-header">
+          <div>
+            <span className="surprise-event-eyebrow">
+              MISSION 03 · UNEXPECTED CHALLENGE
+            </span>
+
+            <h1>An unexpected development</h1>
+
+            <p>
+              The situation has changed. Your team must respond
+              quickly, make a defensible decision and explain
+              how it will protect RetailMax's interests.
+            </p>
+          </div>
+
+          <div
+            className={`surprise-event-mark ${
+              isWarning ? "is-warning" : ""
+            }`}
+          >
+            <strong>{formattedTime}</strong>
+            <span>TIME LEFT</span>
+          </div>
+        </header>
+
+        <section className="surprise-event-card">
+          <span className="surprise-event-category">
+            NEW DEVELOPMENT
+          </span>
+
+          <h2>{event.title}</h2>
+
+          <p>{event.situation}</p>
+        </section>
+
+        <section className="surprise-event-decision">
+          <h2>{event.question}</h2>
+
+          <div className="surprise-event-options">
+            {event.options.map((option) => {
+              const selected = decision === option.id;
+
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`surprise-event-option ${
+                    selected ? "is-selected" : ""
+                  }`}
+                  onClick={() =>
+                    handleDecisionChange(option.id)
+                  }
+                  disabled={isLocked || isExpired}
+                  aria-pressed={selected}
+                >
+                  <span className="surprise-event-option-letter">
+                    {option.id}
+                  </span>
+
+                  <span>{option.text}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="surprise-event-rationale">
+          <label htmlFor="surprise-event-rationale">
+            Explain your decision and how it addresses the
+            interests of the relevant stakeholders.
+          </label>
+
+          <textarea
+            id="surprise-event-rationale"
+            value={rationale}
+            onChange={(event) =>
+              handleRationaleChange(event.target.value)
+            }
+            placeholder="Explain your reasoning, the evidence supporting your decision and how you will manage its impact..."
+            maxLength={700}
+            rows={4}
+            disabled={isLocked || isExpired}
+          />
+
+          <span>{rationale.length}/700 characters</span>
+        </section>
+
+        <footer className="surprise-event-footer">
+          <span>
+            Decision and rationale are saved automatically.
+          </span>
+
+          <PrimaryButton
+            onClick={handleSubmit}
+            disabled={
+              isLocked ||
+              isExpired ||
+              !decision ||
+              !rationale.trim()
+            }
+          >
+            Submit response
+          </PrimaryButton>
+        </footer>
+
+        {showTimeUp && !isLocked && (
+          <div className="surprise-event-timeout-backdrop">
+            <section
+              className="surprise-event-timeout"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="surprise-event-timeout-title"
+            >
+              <span className="surprise-event-category">
+                TIME EXPIRED
+              </span>
+
+              <h2 id="surprise-event-timeout-title">
+                Your response time is over
+              </h2>
+
+              <p>
+                Your saved response will be submitted as it
+                currently stands. Any unanswered sections
+                will receive no marks.
+              </p>
+
+              <PrimaryButton onClick={handleSubmit}>
+                Continue
+              </PrimaryButton>
+            </section>
+          </div>
+        )}
+      </main>
+    </PageLayout>
+  );
 }
+
+export default SurpriseEvent;

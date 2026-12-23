@@ -41,8 +41,7 @@ function recoverSubmittedScreen(gameState) {
     const selected = gameState.frameworks?.selected || [];
 
     const hasCompleteSelection =
-      selected.length === 3 &&
-      new Set(selected).size === 3;
+    isValidFrameworkSelection(selected);
 
     return {
       ...gameState,

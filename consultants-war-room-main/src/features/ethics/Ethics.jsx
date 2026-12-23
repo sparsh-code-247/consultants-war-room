@@ -43,6 +43,8 @@ function Ethics() {
     savedAnswers.justification || ""
   );
 
+  const [showTimeUp, setShowTimeUp] = useState(false);
+
   const {
     formattedTime,
     isWarning,
@@ -96,14 +98,29 @@ function Ethics() {
   }, [isLocked, decision, justification, dispatch]);
 
   useEffect(() => {
-    if (isExpired && !isLocked) {
-      handleSubmit();
-    }
-  }, [isExpired, isLocked, handleSubmit]);
+  if (isExpired && !isLocked) {
+    setShowTimeUp(true);
+  }
+}, [isExpired, isLocked]);
 
   return (
     <PageLayout className="ethics-page">
       <main className="ethics-container">
+        {showTimeUp && (
+  <div className="ethics-timeup-overlay" role="dialog" aria-modal="true">
+    <div className="ethics-timeup-card">
+      <span className="ethics-eyebrow">TIME EXPIRED</span>
+      <h2>Your time is up</h2>
+      <p>
+        Your current responses have been saved. Continue to the
+        next challenge to complete Mission 3.
+      </p>
+      <PrimaryButton onClick={handleSubmit}>
+        Continue to Surprise Event
+      </PrimaryButton>
+    </div>
+  </div>
+)}
         <header className="ethics-header">
           <div>
             <span className="ethics-eyebrow">
@@ -154,7 +171,7 @@ function Ethics() {
                   type="button"
                   className={`ethics-option ${selected ? "is-selected" : ""}`}
                   onClick={() => handleDecisionChange(option.id)}
-                  disabled={isLocked}
+                  disabled={isLocked || showTimeUp}
                   aria-pressed={selected}
                 >
                   <span className="ethics-option-letter">
@@ -181,7 +198,7 @@ function Ethics() {
             placeholder="Briefly explain why this is the appropriate professional response..."
             maxLength={500}
             rows={3}
-            disabled={isLocked}
+            disabled={isLocked || showTimeUp}
           />
 
           <span className="ethics-character-count">

@@ -1,4 +1,3 @@
-import { isValidFrameworkSelection } from "../data/frameworkRegistry.js";
 import {
   frameworkRegistry,
   isValidFrameworkSelection,
@@ -160,36 +159,80 @@ case "RETURN_TO_WELCOME": {
       };
 
     case "RESTART_SESSION": {
-      const keepScenario = action.payload === "same";
+  const payload = action.payload;
 
-      return {
-        ...initialGameState,
-        session: {
-          ...initialGameState.session,
-          teamName: state.session?.teamName || "",
-          members: [...(state.session?.members || [])],
-          scenarioId: keepScenario
-            ? state.session?.scenarioId || null
-            : null,
-          sessionId: null,
-          startedAt: null,
-        },
-        navigation: {
-          ...initialGameState.navigation,
-          currentScreen: "teamSetup",
-          visitedScreens: ["welcome", "teamSetup"],
-        },
-      };
-    }
+  const mode =
+    typeof payload === "object"
+      ? payload?.mode
+      : payload;
 
-    case "UPDATE_SESSION":
-      return {
-        ...state,
-        session: {
-          ...state.session,
-          ...(action.payload || {}),
-        },
-      };
+  const keepScenario = mode === "same";
+
+  const nextScenarioId = keepScenario
+    ? state.session?.scenarioId || null
+    : typeof payload === "object"
+      ? payload?.scenarioId || null
+      : null;
+
+  return {
+    ...initialGameState,
+
+    session: {
+      ...initialGameState.session,
+      teamName: state.session?.teamName || "",
+      members: [...(state.session?.members || [])],
+      scenarioId: nextScenarioId,
+      sessionId: null,
+      startedAt: null,
+    },
+
+    navigation: {
+      ...initialGameState.navigation,
+      currentScreen: "teamSetup",
+      visitedScreens: ["welcome", "teamSetup"],
+    },
+  };
+}
+
+case "UPDATE_MISSION1": {
+  const updates = action.payload || {};
+
+  if (
+    typeof updates !== "object" ||
+    Array.isArray(updates) ||
+    state.mission1?.submitted ||
+    (state.timer?.expiredBlocks || []).includes("mission1")
+  ) {
+    return state;
+  }
+
+  return {
+    ...state,
+    mission1: {
+      ...state.mission1,
+      ...updates,
+    },
+  };
+}
+
+case "UPDATE_SESSION": {
+  const updates = action.payload || {};
+
+  if (
+    typeof updates !== "object" ||
+    Array.isArray(updates)
+  ) {
+    return state;
+  }
+
+  return {
+    ...state,
+    session: {
+      ...state.session,
+      ...updates,
+    },
+  };
+}
 
     case "OPEN_REFERENCE": {
       const referenceScreen = action.payload;
@@ -232,15 +275,8 @@ case "RETURN_TO_WELCOME": {
         },
       };
 
-    
+       
 case "SET_SCREEN": {
-  const nextScreen = screenOrder[currentIndex + 1];
-
-// Find the next screen that has not already been submitted.
-const nextUnsubmittedScreen = screenOrder
-  .slice(currentIndex + 1)
-  .find((screen) => !submittedScreens.includes(screen));
-
   const navigation = {
     completedScreens: [],
     visitedScreens: [],
@@ -249,21 +285,25 @@ const nextUnsubmittedScreen = screenOrder
   };
 
   const currentScreen = navigation.currentScreen;
+  const nextScreen = action.payload;
 
   const currentIndex = screenOrder.indexOf(currentScreen);
   const nextIndex = screenOrder.indexOf(nextScreen);
 
-  if (nextIndex === -1 || currentScreen === nextScreen) {
+  if (
+    !nextScreen ||
+    nextIndex === -1 ||
+    currentIndex === -1 ||
+    currentScreen === nextScreen
+  ) {
     return state;
   }
 
-  // Submitted screens cannot be reopened.
   if (navigation.submittedScreens.includes(nextScreen)) {
     return state;
   }
 
   const isReturningHome = nextScreen === "welcome";
-
   const isPreviouslyVisited =
     navigation.visitedScreens.includes(nextScreen);
 
@@ -272,11 +312,10 @@ const nextUnsubmittedScreen = screenOrder
   const isApprovedTimeoutSkip =
     currentScreen === "frameworkSelection" &&
     nextScreen === "finalDiagnosis" &&
-    (state.timer.expiredBlocks || []).includes(
+    (state.timer?.expiredBlocks || []).includes(
       "frameworkSelection"
     );
 
-  // Screens that do not require a formal submission action.
   const screensWithoutSubmission = [
     "welcome",
     "teamSetup",
@@ -288,7 +327,6 @@ const nextUnsubmittedScreen = screenOrder
   const currentScreenSubmitted =
     navigation.submittedScreens.includes(currentScreen);
 
-  // Framework activities use individual activity submissions.
   const selectedFrameworks = state.frameworks?.selected || [];
 
   const allFrameworkActivitiesSubmitted =
@@ -310,8 +348,6 @@ const nextUnsubmittedScreen = screenOrder
       frameworkActivitiesExpired
     );
 
-  // Block forward progression when the current screen
-  // requires submission but has not been submitted.
   if (
     nextIndex > currentIndex &&
     !screensWithoutSubmission.includes(currentScreen) &&
@@ -322,8 +358,6 @@ const nextUnsubmittedScreen = screenOrder
     return state;
   }
 
-  // Only sequential progression, approved timeout skips,
-  // and returns to previously visited screens are permitted.
   if (
     !isReturningHome &&
     !isPreviouslyVisited &&
@@ -352,7 +386,7 @@ const nextUnsubmittedScreen = screenOrder
   };
 }
 
-    case "SELECT_FRAMEWORKS": {
+  case "SELECT_FRAMEWORKS": {
   const selected = action.payload;
 
   if (
