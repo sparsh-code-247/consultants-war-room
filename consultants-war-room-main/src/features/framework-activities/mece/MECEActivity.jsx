@@ -2,6 +2,7 @@
 import { useMemo } from "react";
 import { useGame } from "../../../context/GameContext";
 import { getActiveScenarioId } from "../../../utils/scenario/getActiveScenario";
+import { getMeceScenario } from "../../../data/frameworks/mece";
 import {
   MECE_OPTIONS,
   getMeceCase,
@@ -29,7 +30,8 @@ export default function MECEActivity({
   const { gameState } = useGame();
   const scenarioId = getActiveScenarioId(gameState);
   const currentCase = getMeceCase(scenarioId);
-
+  const referenceScenario = getMeceScenario(scenarioId);
+  const issueReference = referenceScenario?.universe || [];
   const classification = answers.classification || {};
   const repairChallenge = answers.repairChallenge || "";
   const explanation = answers.explanation || "";
@@ -178,6 +180,30 @@ export default function MECEActivity({
                 </article>
               ))}
             </div>
+
+<section className="mece-issue-reference">
+  <div className="mece-issue-reference-heading">
+    <div>
+      <h2>Understand the six business issues</h2>
+      <p>
+        Review the six issues in the case before classifying
+        the proposed groups. Use these descriptions as your
+        reference throughout the activity.
+      </p>
+    </div>
+
+    <span>CASE REFERENCE · 6 ISSUES</span>
+  </div>
+
+  <div className="mece-issue-reference-grid">
+    {issueReference.map((item) => (
+      <article key={item.id} className="mece-issue-reference-card">
+        <strong>{item.id}</strong>
+        <p>{item.issue}</p>
+      </article>
+    ))}
+  </div>
+</section>
 
             <div className="mece-footer">
               <span>

@@ -88,12 +88,7 @@ function startSelectedRun(mode) {
             <PrimaryButton onClick={enterWarRoom}>
               Enter the War Room
             </PrimaryButton>
-
-            <a href="#experience" className="welcome-secondary-link">
-              See How It Works
-              <span>→</span>
-            </a>
-
+            
           </div>
         </div>
 
@@ -161,7 +156,6 @@ function startSelectedRun(mode) {
 
       </section>
 
-      <div id="experience" className="welcome-bottom-space"></div>
       {showRestartOptions && (
   <div className="restart-modal-overlay">
     <div

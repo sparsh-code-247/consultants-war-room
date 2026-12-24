@@ -34,8 +34,7 @@ export const activityConfig = {
       .map(Number);
 
     const rankingComplete =
-      validRanks.length === scenario.items.length &&
-      new Set(validRanks).size === scenario.items.length;
+  validRanks.length === scenario.items.length;
 
     const cumulativeCount = scenario.items.filter((item) => {
       const value = cumulative[item.id];

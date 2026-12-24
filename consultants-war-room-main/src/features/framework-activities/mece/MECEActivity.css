@@ -454,3 +454,79 @@
     transition: none;
   }
 }
+
+.mece-issue-reference {
+  margin: 22px 0;
+  padding: 22px;
+  border: 1px solid #DCE6DE;
+  border-radius: 12px;
+  background: #F7F9F6;
+}
+
+.mece-issue-reference-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.mece-issue-reference-heading h2 {
+  margin: 0 0 7px;
+  color: #193B2D;
+  font-size: 19px;
+}
+
+.mece-issue-reference-heading p {
+  margin: 0;
+  color: #69796F;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mece-issue-reference-heading > span {
+  flex-shrink: 0;
+  color: #718477;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.mece-issue-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mece-issue-reference-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #E1E8E1;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.mece-issue-reference-card strong {
+  flex-shrink: 0;
+  color: #416B55;
+  font-size: 13px;
+}
+
+.mece-issue-reference-card p {
+  margin: 0;
+  color: #34483B;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .mece-issue-reference-heading {
+    flex-direction: column;
+  }
+
+  .mece-issue-reference-grid {
+    grid-template-columns: 1fr;
+  }
+}
