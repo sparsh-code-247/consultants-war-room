@@ -127,6 +127,30 @@ export default function MECEActivity({
                 <small>Every issue in the case is covered.</small>
               </span>
             </div>
+            <section className="mece-issue-reference">
+  <div className="mece-issue-reference-heading">
+    <div>
+      <h2>Understand the six business issues</h2>
+      <p>
+        Review the six underlying issues in the case before
+        classifying the proposed groups.
+      </p>
+    </div>
+    <span>CASE REFERENCE · 6 ISSUES</span>
+  </div>
+
+  <div className="mece-issue-reference-grid">
+    {issueReference.map((item) => (
+      <article
+        key={item.id}
+        className="mece-issue-reference-card"
+      >
+        <strong>{item.id}</strong>
+        <p>{item.issue}</p>
+      </article>
+    ))}
+  </div>
+</section>
           </div>
 
           <section className="mece-section">
