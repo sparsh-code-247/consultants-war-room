@@ -111,23 +111,26 @@ export default function MECEActivity({
 
       {stage === "practical" ? (
         <>
-          <div className="mece-defs">
-            <div>
-              <b>ME</b>
-              <span>
-                <strong>Mutually Exclusive</strong>
-                <small>No issue appears in both groups.</small>
-              </span>
-            </div>
+          
+<div className="mece-defs">
+  <div>
+    <b>ME</b>
+    <span>
+      <strong>Mutually Exclusive</strong>
+      <small>No issue appears in both groups.</small>
+    </span>
+  </div>
 
-            <div>
-              <b>CE</b>
-              <span>
-                <strong>Collectively Exhaustive</strong>
-                <small>Every issue in the case is covered.</small>
-              </span>
-            </div>
-            <section className="mece-issue-reference">
+  <div>
+    <b>CE</b>
+    <span>
+      <strong>Collectively Exhaustive</strong>
+      <small>Every issue in the case is covered.</small>
+    </span>
+  </div>
+</div>
+
+<section className="mece-issue-reference">
   <div className="mece-issue-reference-heading">
     <div>
       <h2>Understand the six business issues</h2>
@@ -136,6 +139,7 @@ export default function MECEActivity({
         classifying the proposed groups.
       </p>
     </div>
+
     <span>CASE REFERENCE · 6 ISSUES</span>
   </div>
 
@@ -151,7 +155,7 @@ export default function MECEActivity({
     ))}
   </div>
 </section>
-          </div>
+
 
           <section className="mece-section">
             <div>
@@ -204,30 +208,6 @@ export default function MECEActivity({
                 </article>
               ))}
             </div>
-
-<section className="mece-issue-reference">
-  <div className="mece-issue-reference-heading">
-    <div>
-      <h2>Understand the six business issues</h2>
-      <p>
-        Review the six issues in the case before classifying
-        the proposed groups. Use these descriptions as your
-        reference throughout the activity.
-      </p>
-    </div>
-
-    <span>CASE REFERENCE · 6 ISSUES</span>
-  </div>
-
-  <div className="mece-issue-reference-grid">
-    {issueReference.map((item) => (
-      <article key={item.id} className="mece-issue-reference-card">
-        <strong>{item.id}</strong>
-        <p>{item.issue}</p>
-      </article>
-    ))}
-  </div>
-</section>
 
             <div className="mece-footer">
               <span>

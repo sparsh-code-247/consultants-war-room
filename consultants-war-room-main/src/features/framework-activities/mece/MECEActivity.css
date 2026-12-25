@@ -456,6 +456,9 @@
 }
 
 .mece-issue-reference {
+  width: 100%;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
   margin: 22px 0;
   padding: 22px;
   border: 1px solid #DCE6DE;

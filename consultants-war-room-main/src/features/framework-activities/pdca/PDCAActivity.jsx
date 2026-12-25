@@ -248,18 +248,17 @@ export default function PDCAActivity({
                   >
                     <option value="">Choose an activity</option>
 
-                    {scenario.cards.map((card) => (
-                      <option
-                        key={card.id}
-                        value={card.id}
-                        disabled={
-                          selectedSequence.has(card.id) &&
-                          sequence[index] !== card.id
-                        }
-                      >
-                        {card.text}
-                      </option>
-                    ))}
+                    {scenario.cards
+  .filter(
+    (card) =>
+      !selectedSequence.has(card.id) ||
+      sequence[index] === card.id
+  )
+  .map((card) => (
+    <option key={card.id} value={card.id}>
+      {card.text}
+    </option>
+  ))}
                   </select>
                 </div>
               ))}
