@@ -106,21 +106,20 @@ function FrameworkActivities() {
     ? gameState.frameworks.activities[currentFrameworkId] || {}
     : {};
 
-    useEffect(() => {
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "auto",
-  });
-}, [activeFrameworkIndex, currentStage]);
-
-  const savedAnswers = currentActivityState.answers || {};
+    const savedAnswers = currentActivityState.answers || {};
 
   const isSubmitted = currentActivityState.submitted === true;
   const practicalSubmitted =
     currentActivityState.practicalSubmitted === true;
 
   const currentStage = practicalSubmitted ? "questions" : "practical";
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "auto",
+  });
+}, [activeFrameworkIndex, currentStage]);
   const scenarioId = getActiveScenarioId(gameState);
 
 const currentProgressConfig = ACTIVITY_CONFIGS[currentFrameworkId];
