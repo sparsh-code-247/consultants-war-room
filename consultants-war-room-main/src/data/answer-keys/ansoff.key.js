@@ -4,11 +4,6 @@ import {
   ANSOFF_QUADRANTS,
 } from "../../features/framework-activities/ansoff/ansoffConfig";
 
-import {
-  getAnsoffCase,
-  ANSOFF_QUADRANTS,
-} from "../../features/framework-activities/ansoff/ansoffConfig";
-
 export function scoreResponse(answers = {}, scenarioId) {
   const scenario = getAnsoffCase(scenarioId);
 
