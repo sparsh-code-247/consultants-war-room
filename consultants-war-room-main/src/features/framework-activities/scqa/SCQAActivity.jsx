@@ -37,6 +37,27 @@ export default function SCQAActivity({
   const scenarioId = getActiveScenarioId(gameState);
   const scenario = getScqaCase(scenarioId);
 
+  const activities = scenario?.activities || [];
+
+  const sessionSeed = [
+    gameState.session?.sessionId ||
+      gameState.session?.startedAt ||
+      "session",
+    scenarioId,
+  ].join("-");
+
+  const shuffledActivities = useMemo(
+    () =>
+      activities.map((activity) => ({
+        ...activity,
+        cards: shuffleForSession(
+          activity.cards,
+          `${sessionSeed}-${activity.id}`
+        ),
+      })),
+    [activities, sessionSeed]
+  );
+
   if (!scenario) {
     return (
       <section className="scqa-activity">
@@ -47,25 +68,7 @@ export default function SCQAActivity({
     );
   }
 
-  const activities = scenario.activities || [];
-  const sessionSeed = [
-  gameState.session?.sessionId || gameState.session?.startedAt || "session",
-  scenarioId,
-].join("-");
-
-const shuffledActivities = useMemo(
-  () =>
-    activities.map((activity) => ({
-      ...activity,
-      cards: shuffleForSession(
-        activity.cards,
-        `${sessionSeed}-${activity.id}`
-      ),
-    })),
-  [scenarioId, sessionSeed]
-);
   const narratives = scenario.narratives || [];
-
   const updateActivityAnswer = (activityId, cardId, value) => {
     if (isLocked || !onSaveAnswers) return;
 
