@@ -71,45 +71,46 @@ export const VALUE_TREE_CASES = {
       ),
     ],
     relationships: [
+  {
+    id: "relationship_1",
+    question: "Why can higher website traffic fail to translate into stronger revenue?",
+    options: [
       {
-        id: "relationship_1",
-        question: "Why can higher website traffic fail to translate into stronger revenue?",
-        options: [
-          {
-            id: "a",
-            label: "Because more visitors automatically increase the cost of every order",
-          },
-          {
-            id: "b",
-            label: "Because visitors may not convert into completed purchases",
-          },
-          {
-            id: "c",
-            label: "Because store expansion always reduces online demand",
-          },
-        ],
-        correctOptionId: "b",
+        id: "a",
+        label: "Because additional visitors can increase website operating costs without purchasing products.",
       },
       {
-        id: "relationship_2",
-        question: "Why should expansion effectiveness be examined alongside sales growth?",
-        options: [
-          {
-            id: "a",
-            label: "Because opening locations alone does not guarantee productive stores",
-          },
-          {
-            id: "b",
-            label: "Because expansion removes the need for inventory planning",
-          },
-          {
-            id: "c",
-            label: "Because store performance has no connection to operating profit",
-          },
-        ],
-        correctOptionId: "a",
+        id: "b",
+        label: "Because visitors may leave without converting into completed customer purchases.",
+      },
+      {
+        id: "c",
+        label: "Because opening physical stores can reduce the effectiveness of online advertising.",
       },
     ],
+    correctOptionId: "b",
+  },
+  {
+    id: "relationship_2",
+    question: "Why should expansion effectiveness be examined alongside sales growth?",
+    options: [
+      {
+        id: "a",
+        label: "Because additional locations do not guarantee productive stores or sufficient returns.",
+      },
+      {
+        id: "b",
+        label: "Because opening more stores automatically reduces inventory planning requirements.",
+      },
+      {
+        id: "c",
+        label: "Because store expansion removes the need to monitor customer conversion rates.",
+      },
+    ],
+    correctOptionId: "a",
+  },
+],
+
     priorityOptions: [
       { id: "conversion_rate", label: "Conversion Rate" },
       { id: "sales_productivity", label: "Store-Level Sales Productivity" },
@@ -122,19 +123,19 @@ export const VALUE_TREE_CASES = {
     impactQuestion:
       "If store-level sales productivity remains weak while the business continues expanding, what is the most likely business implication?",
     impactOptions: [
-      {
-        id: "a",
-        label: "Expansion may add operational commitments without generating sufficient store-level returns",
-      },
-      {
-        id: "b",
-        label: "The business will automatically achieve stronger profitability through scale",
-      },
-      {
-        id: "c",
-        label: "The business will no longer need to monitor conversion performance",
-      },
-    ],
+  {
+    id: "a",
+    label: "Expansion may increase operating commitments without generating sufficient store-level returns.",
+  },
+  {
+    id: "b",
+    label: "Expansion will automatically improve profitability through greater operating scale.",
+  },
+  {
+    id: "c",
+    label: "Expansion will remove the need to monitor conversion and store productivity.",
+  },
+],
     correctImpactOptionId: "a",
   },
 
@@ -182,45 +183,46 @@ export const VALUE_TREE_CASES = {
       ),
     ],
     relationships: [
+  {
+    id: "relationship_1",
+    question: "How can weak demand forecasting contribute to higher operating costs?",
+    options: [
       {
-        id: "relationship_1",
-        question: "How can weak demand forecasting contribute to higher operating costs?",
-        options: [
-          {
-            id: "a",
-            label: "It can contribute to poor replenishment decisions and avoidable handling activity",
-          },
-          {
-            id: "b",
-            label: "It guarantees that inventory will always match customer demand",
-          },
-          {
-            id: "c",
-            label: "It removes the need for warehouse coordination",
-          },
-        ],
-        correctOptionId: "a",
+        id: "a",
+        label: "It can create poor replenishment decisions and additional inventory handling activity.",
       },
       {
-        id: "relationship_2",
-        question: "How can inconsistent inventory availability affect revenue performance?",
-        options: [
-          {
-            id: "a",
-            label: "It automatically increases the value of every customer order",
-          },
-          {
-            id: "b",
-            label: "It can prevent customers from purchasing products they want",
-          },
-          {
-            id: "c",
-            label: "It has no relationship with purchase completion",
-          },
-        ],
-        correctOptionId: "b",
+        id: "b",
+        label: "It can ensure that inventory quantities consistently match actual customer demand.",
+      },
+      {
+        id: "c",
+        label: "It can eliminate the need for coordination between warehouse and store teams.",
       },
     ],
+    correctOptionId: "a",
+  },
+  {
+    id: "relationship_2",
+    question: "How can inconsistent inventory availability affect revenue performance?",
+    options: [
+      {
+        id: "a",
+        label: "It can increase the average value of every customer order automatically.",
+      },
+      {
+        id: "b",
+        label: "It can prevent customers from purchasing products when they need them.",
+      },
+      {
+        id: "c",
+        label: "It can reduce the importance of monitoring warehouse and store operations.",
+      },
+    ],
+    correctOptionId: "b",
+  },
+],
+
     priorityOptions: [
       { id: "demand_accuracy", label: "Demand Forecasting Accuracy" },
       { id: "inventory_availability", label: "Inventory Availability" },
@@ -233,19 +235,19 @@ export const VALUE_TREE_CASES = {
     impactQuestion:
       "What is the most important implication of weak demand and replenishment accuracy?",
     impactOptions: [
-      {
-        id: "a",
-        label: "It can create a cycle of availability problems, additional handling and cost pressure",
-      },
-      {
-        id: "b",
-        label: "It ensures that warehouse resources are always used efficiently",
-      },
-      {
-        id: "c",
-        label: "It eliminates the need to review fulfilment processes",
-      },
-    ],
+  {
+    id: "a",
+    label: "Availability problems can increase handling requirements and create additional cost pressure.",
+  },
+  {
+    id: "b",
+    label: "Availability problems can ensure that warehouse resources are used more efficiently.",
+  },
+  {
+    id: "c",
+    label: "Availability problems can eliminate the need to review fulfilment processes.",
+  },
+],
     correctImpactOptionId: "a",
   },
 
@@ -293,45 +295,46 @@ export const VALUE_TREE_CASES = {
       ),
     ],
     relationships: [
+  {
+    id: "relationship_1",
+    question: "How can unreliable order fulfilment affect customer retention?",
+    options: [
       {
-        id: "relationship_1",
-        question: "How can unreliable order fulfilment affect customer retention?",
-        options: [
-          {
-            id: "a",
-            label: "It can weaken customer confidence and reduce the likelihood of repeat purchases",
-          },
-          {
-            id: "b",
-            label: "It automatically increases customer loyalty",
-          },
-          {
-            id: "c",
-            label: "It affects fulfilment teams but cannot influence customer behaviour",
-          },
-        ],
-        correctOptionId: "a",
+        id: "a",
+        label: "It can weaken customer confidence and reduce the likelihood of repeat purchases.",
       },
       {
-        id: "relationship_2",
-        question: "Why should service recovery and cross-team coordination be examined together?",
-        options: [
-          {
-            id: "a",
-            label: "Because customer complaints are unrelated to operational processes",
-          },
-          {
-            id: "b",
-            label: "Because resolving customer issues often requires coordinated action across teams",
-          },
-          {
-            id: "c",
-            label: "Because coordination removes the need to monitor order reliability",
-          },
-        ],
-        correctOptionId: "b",
+        id: "b",
+        label: "It can strengthen customer loyalty by increasing the frequency of service interactions.",
+      },
+      {
+        id: "c",
+        label: "It can affect delivery teams without influencing customer purchasing behaviour.",
       },
     ],
+    correctOptionId: "a",
+  },
+  {
+    id: "relationship_2",
+    question: "Why should service recovery and cross-team coordination be examined together?",
+    options: [
+      {
+        id: "a",
+        label: "Because customer complaints are separate from the operational processes that cause them.",
+      },
+      {
+        id: "b",
+        label: "Because resolving customer issues often requires coordinated action across departments.",
+      },
+      {
+        id: "c",
+        label: "Because service recovery can replace the need to improve fulfilment processes.",
+      },
+    ],
+    correctOptionId: "b",
+  },
+],
+
     priorityOptions: [
       { id: "order_reliability", label: "Order Reliability" },
       { id: "service_recovery", label: "Service Recovery" },
@@ -344,19 +347,19 @@ export const VALUE_TREE_CASES = {
     impactQuestion:
       "If order reliability is not addressed, what is the most likely wider business consequence?",
     impactOptions: [
-      {
-        id: "a",
-        label: "Customer dissatisfaction may continue to affect repeat business and create additional service effort",
-      },
-      {
-        id: "b",
-        label: "Customer retention will improve without operational changes",
-      },
-      {
-        id: "c",
-        label: "The business will no longer need to invest in service recovery",
-      },
-    ],
+  {
+    id: "a",
+    label: "Unresolved dissatisfaction can reduce repeat business and increase additional service effort.",
+  },
+  {
+    id: "b",
+    label: "Customer retention can improve without changes to existing operational processes.",
+  },
+  {
+    id: "c",
+    label: "Service recovery investment can be eliminated without affecting customer relationships.",
+  },
+],
     correctImpactOptionId: "a",
   },
 
@@ -404,45 +407,46 @@ export const VALUE_TREE_CASES = {
       ),
     ],
     relationships: [
+  {
+    id: "relationship_1",
+    question: "Why can weak first-year employee retention affect store productivity?",
+    options: [
       {
-        id: "relationship_1",
-        question: "Why can weak first-year employee retention affect store productivity?",
-        options: [
-          {
-            id: "a",
-            label: "Because frequent employee exits can reduce accumulated experience and continuity",
-          },
-          {
-            id: "b",
-            label: "Because employee exits automatically improve operational consistency",
-          },
-          {
-            id: "c",
-            label: "Because employee retention has no relationship with store execution",
-          },
-        ],
-        correctOptionId: "a",
+        id: "a",
+        label: "Frequent employee exits can reduce accumulated experience and operational continuity.",
       },
       {
-        id: "relationship_2",
-        question: "How can training and workforce availability influence customer outcomes?",
-        options: [
-          {
-            id: "a",
-            label: "They can influence employees' ability to serve customers and execute store processes",
-          },
-          {
-            id: "b",
-            label: "They only influence administrative reporting",
-          },
-          {
-            id: "c",
-            label: "They remove the need to monitor customer experience",
-          },
-        ],
-        correctOptionId: "a",
+        id: "b",
+        label: "Frequent employee exits can improve consistency by regularly changing store personnel.",
+      },
+      {
+        id: "c",
+        label: "Employee retention can remain unrelated to daily store execution and productivity.",
       },
     ],
+    correctOptionId: "a",
+  },
+  {
+    id: "relationship_2",
+    question: "How can training and workforce availability influence customer outcomes?",
+    options: [
+      {
+        id: "a",
+        label: "They can influence employees' ability to serve customers and execute store processes.",
+      },
+      {
+        id: "b",
+        label: "They can influence administrative reporting without affecting customer interactions.",
+      },
+      {
+        id: "c",
+        label: "They can influence staffing costs while leaving service quality unchanged.",
+      },
+    ],
+    correctOptionId: "a",
+  },
+],
+
     priorityOptions: [
       { id: "first_year_retention", label: "First-Year Employee Retention" },
       { id: "workforce_availability", label: "Workforce Availability" },
@@ -455,19 +459,19 @@ export const VALUE_TREE_CASES = {
     impactQuestion:
       "What is the most likely wider implication if first-year retention remains weak?",
     impactOptions: [
-      {
-        id: "a",
-        label: "Stores may continue facing capability and continuity gaps that affect service and execution",
-      },
-      {
-        id: "b",
-        label: "The business will automatically become less dependent on employee training",
-      },
-      {
-        id: "c",
-        label: "Customer experience will improve regardless of staffing conditions",
-      },
-    ],
+  {
+    id: "a",
+    label: "Capability and continuity gaps can affect customer service and store execution.",
+  },
+  {
+    id: "b",
+    label: "Employee development can reduce the organisation's need for workforce planning.",
+  },
+  {
+    id: "c",
+    label: "Customer experience can improve independently of staffing and employee capability.",
+  },
+],
     correctImpactOptionId: "a",
   },
 
@@ -515,45 +519,46 @@ export const VALUE_TREE_CASES = {
       ),
     ],
     relationships: [
+  {
+    id: "relationship_1",
+    question: "Why should inventory readiness and order execution be considered together?",
+    options: [
       {
-        id: "relationship_1",
-        question: "Why should inventory readiness and order execution be considered together?",
-        options: [
-          {
-            id: "a",
-            label: "Because available inventory still needs reliable processes to reach the customer",
-          },
-          {
-            id: "b",
-            label: "Because inventory availability guarantees successful delivery",
-          },
-          {
-            id: "c",
-            label: "Because order execution has no connection to inventory readiness",
-          },
-        ],
-        correctOptionId: "a",
+        id: "a",
+        label: "Available inventory still requires reliable processes to reach the intended customer.",
       },
       {
-        id: "relationship_2",
-        question: "How can workforce coordination influence end-to-end fulfilment?",
-        options: [
-          {
-            id: "a",
-            label: "It can help ensure that responsibilities and hand-offs across teams are carried out consistently",
-          },
-          {
-            id: "b",
-            label: "It only affects employee administration",
-          },
-          {
-            id: "c",
-            label: "It removes the need for inventory readiness",
-          },
-        ],
-        correctOptionId: "a",
+        id: "b",
+        label: "Available inventory automatically guarantees accurate and timely customer deliveries.",
+      },
+      {
+        id: "c",
+        label: "Order execution remains independent of inventory availability and warehouse readiness.",
       },
     ],
+    correctOptionId: "a",
+  },
+  {
+    id: "relationship_2",
+    question: "How can workforce coordination influence end-to-end fulfilment?",
+    options: [
+      {
+        id: "a",
+        label: "It can help ensure that responsibilities and hand-offs across teams are completed consistently.",
+      },
+      {
+        id: "b",
+        label: "It can influence employee administration without affecting operational hand-offs.",
+      },
+      {
+        id: "c",
+        label: "It can reduce the need for coordination between inventory and delivery teams.",
+      },
+    ],
+    correctOptionId: "a",
+  },
+],
+
     priorityOptions: [
       { id: "inventory_readiness", label: "Inventory Readiness" },
       { id: "order_execution", label: "Order Execution" },
@@ -566,19 +571,19 @@ export const VALUE_TREE_CASES = {
     impactQuestion:
       "What is the most important implication of failing to address end-to-end fulfilment?",
     impactOptions: [
-      {
-        id: "a",
-        label: "Problems across inventory, teams and order processes may reinforce one another and affect both customers and costs",
-      },
-      {
-        id: "b",
-        label: "Improving one isolated activity will automatically resolve every operational issue",
-      },
-      {
-        id: "c",
-        label: "Customer experience and operating costs will remain unaffected",
-      },
-    ],
+  {
+    id: "a",
+    label: "Connected inventory and workforce problems can affect customers and operating costs.",
+  },
+  {
+    id: "b",
+    label: "Improving one isolated activity can automatically resolve every operational problem.",
+  },
+  {
+    id: "c",
+    label: "Customer experience and operating costs can remain unaffected by process failures.",
+  },
+],
     correctImpactOptionId: "a",
   },
 };

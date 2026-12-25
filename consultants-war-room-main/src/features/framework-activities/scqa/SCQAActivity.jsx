@@ -1,8 +1,30 @@
-
 import { useGame } from "../../../context/GameContext";
+import { useMemo } from "react";
 import { getActiveScenarioId } from "../../../utils/scenario/getActiveScenario";
 import { SCQA_PARTS, getScqaCase } from "./scqaConfig";
 import "./SCQAActivity.css";
+
+function shuffleForSession(items, seed) {
+  let hash = 0;
+
+  for (let i = 0; i < seed.length; i++) {
+    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  }
+
+  return [...items].sort((a, b) => {
+    const score = (id) => {
+      let value = hash;
+
+      for (let i = 0; i < id.length; i++) {
+        value = (value * 31 + id.charCodeAt(i)) >>> 0;
+      }
+
+      return value;
+    };
+
+    return score(a.id) - score(b.id);
+  });
+}
 
 export default function SCQAActivity({
   frameworkId = "scqa",
@@ -26,6 +48,22 @@ export default function SCQAActivity({
   }
 
   const activities = scenario.activities || [];
+  const sessionSeed = [
+  gameState.session?.sessionId || gameState.session?.startedAt || "session",
+  scenarioId,
+].join("-");
+
+const shuffledActivities = useMemo(
+  () =>
+    activities.map((activity) => ({
+      ...activity,
+      cards: shuffleForSession(
+        activity.cards,
+        `${sessionSeed}-${activity.id}`
+      ),
+    })),
+  [scenarioId, sessionSeed]
+);
   const narratives = scenario.narratives || [];
 
   const updateActivityAnswer = (activityId, cardId, value) => {
@@ -157,9 +195,9 @@ export default function SCQAActivity({
             </p>
           </div>
 
-          {activities.map((activity, index) =>
-            renderActivity(activity, index)
-          )}
+          {shuffledActivities.map((activity, index) =>
+  renderActivity(activity, index)
+)}
 
           <footer className="scqa-progress">
             <span>

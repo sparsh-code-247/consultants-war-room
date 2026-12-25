@@ -83,23 +83,23 @@ const CASES = {
       "RetailMax is considering 18 new store proposals while 11 existing stores are missing their revenue targets. Which ownership arrangement would best prevent expansion decisions from being separated from existing store performance?",
     accountabilityAnswer: "B",
     accountabilityOptions: [
-      {
-        id: "A",
-        text: "Allow each regional manager to approve expansion independently.",
-      },
-      {
-        id: "B",
-        text: "Keep final expansion accountability with the CEO, supported by operational and regional performance reviews.",
-      },
-      {
-        id: "C",
-        text: "Assign expansion accountability to the HR Manager.",
-      },
-      {
-        id: "D",
-        text: "Share final approval equally across all four roles.",
-      },
-    ],
+  {
+    id: "A",
+    text: "Allow regional managers to approve expansion using their local performance assessments.",
+  },
+  {
+    id: "B",
+    text: "Keep final expansion accountability with the CEO, supported by regional performance reviews.",
+  },
+  {
+    id: "C",
+    text: "Assign expansion accountability to HR, with regional managers providing operational feedback.",
+  },
+  {
+    id: "D",
+    text: "Share final expansion approval equally across the four management roles.",
+  },
+],
     explanationPrompt:
       "Explain why the CEO should retain final accountability for expansion decisions while Operations and Regional Managers remain responsible for evaluating and improving existing store performance.",
   },
@@ -160,23 +160,23 @@ const CASES = {
       "Emergency purchases have increased by 27%, while inventory accuracy responsibilities are divided across departments. Which arrangement best establishes ownership of the procurement control process?",
     accountabilityAnswer: "C",
     accountabilityOptions: [
-      {
-        id: "A",
-        text: "Make the Warehouse Manager accountable for every procurement decision.",
-      },
-      {
-        id: "B",
-        text: "Allow Procurement and Operations to share final accountability without a designated owner.",
-      },
-      {
-        id: "C",
-        text: "Assign final accountability for procurement controls to the Procurement Manager, with Operations providing oversight.",
-      },
-      {
-        id: "D",
-        text: "Transfer all procurement decisions to the CEO.",
-      },
-    ],
+  {
+    id: "A",
+    text: "Make the Warehouse Manager accountable for procurement decisions and supplier controls.",
+  },
+  {
+    id: "B",
+    text: "Allow Procurement and Operations to share final accountability for inventory controls.",
+  },
+  {
+    id: "C",
+    text: "Make the Procurement Manager accountable, with Operations providing process oversight.",
+  },
+  {
+    id: "D",
+    text: "Transfer procurement accountability to the CEO, with warehouse teams handling execution.",
+  },
+],
     explanationPrompt:
       "Explain how clearly separating procurement accountability from warehouse execution can reduce emergency purchasing and improve inventory control.",
   },
@@ -237,23 +237,23 @@ const CASES = {
       "Nearly 29% of complaints are not resolved within the service target, and employees have inconsistent authority to resolve customer issues. Which arrangement best establishes ownership of complaint resolution?",
     accountabilityAnswer: "A",
     accountabilityOptions: [
-      {
-        id: "A",
-        text: "Make the Customer Service Manager accountable for complaint-resolution standards and escalation procedures.",
-      },
-      {
-        id: "B",
-        text: "Make the Delivery Manager accountable for all customer complaints, regardless of their cause.",
-      },
-      {
-        id: "C",
-        text: "Allow individual employees to define their own complaint-resolution procedures.",
-      },
-      {
-        id: "D",
-        text: "Assign final accountability for every complaint to the CEO.",
-      },
-    ],
+  {
+    id: "A",
+    text: "Make Customer Service accountable for complaint standards and escalation procedures.",
+  },
+  {
+    id: "B",
+    text: "Make Delivery accountable for complaints arising across all customer service channels.",
+  },
+  {
+    id: "C",
+    text: "Allow individual employees to establish their own complaint-resolution procedures.",
+  },
+  {
+    id: "D",
+    text: "Make the CEO accountable for every complaint and its individual resolution.",
+  },
+],
     explanationPrompt:
       "Explain why the Customer Service Manager should own complaint-resolution standards while Operations and Delivery remain responsible for correcting the underlying fulfilment problems.",
   },
@@ -314,23 +314,23 @@ const CASES = {
       "Employee turnover has reached 34%, and 61% of employees who leave do so within their first 12 months. Which arrangement best establishes ownership of a consistent onboarding programme?",
     accountabilityAnswer: "D",
     accountabilityOptions: [
-      {
-        id: "A",
-        text: "Make each store employee independently accountable for onboarding new recruits.",
-      },
-      {
-        id: "B",
-        text: "Assign onboarding accountability entirely to the CEO.",
-      },
-      {
-        id: "C",
-        text: "Make the Regional Manager accountable for designing all organisation-wide HR policies.",
-      },
-      {
-        id: "D",
-        text: "Make the HR Manager accountable for onboarding standards, with Regional Managers responsible for local implementation.",
-      },
-    ],
+  {
+    id: "A",
+    text: "Make individual store employees accountable for designing and delivering onboarding programmes.",
+  },
+  {
+    id: "B",
+    text: "Make the CEO accountable for onboarding standards and local employee induction.",
+  },
+  {
+    id: "C",
+    text: "Make Regional Managers accountable for designing organisation-wide HR policies.",
+  },
+  {
+    id: "D",
+    text: "Make HR accountable for onboarding standards and Regional Managers for local implementation.",
+  },
+],
     explanationPrompt:
       "Explain why HR should own the onboarding framework while Regional Managers and Operations remain responsible for implementing and monitoring it at store level.",
   },
@@ -391,23 +391,23 @@ const CASES = {
       "RetailMax's departments are making siloed decisions, while accountability for overall business recovery remains unclear. Which arrangement best establishes ownership of the cross-functional recovery programme?",
     accountabilityAnswer: "B",
     accountabilityOptions: [
-      {
-        id: "A",
-        text: "Allow each department to approve its own recovery priorities without central coordination.",
-      },
-      {
-        id: "B",
-        text: "Keep overall programme accountability with the CEO and assign execution responsibilities to the relevant functional managers.",
-      },
-      {
-        id: "C",
-        text: "Make the HR Manager accountable for all operational and customer outcomes.",
-      },
-      {
-        id: "D",
-        text: "Assign all implementation work and final accountability to the Operations Manager.",
-      },
-    ],
+  {
+    id: "A",
+    text: "Allow each department to approve recovery priorities without central programme ownership.",
+  },
+  {
+    id: "B",
+    text: "Keep programme accountability with the CEO and assign execution to functional managers.",
+  },
+  {
+    id: "C",
+    text: "Make HR accountable for coordinating all operational and customer improvement outcomes.",
+  },
+  {
+    id: "D",
+    text: "Make Operations accountable for every programme decision and all functional implementation.",
+  },
+],
     explanationPrompt:
       "Explain how a single accountable programme owner, supported by responsible functional managers, can improve coordination across inventory, fulfilment, workforce and customer experience.",
   },

@@ -106,6 +106,14 @@ function FrameworkActivities() {
     ? gameState.frameworks.activities[currentFrameworkId] || {}
     : {};
 
+    useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "auto",
+  });
+}, [activeFrameworkIndex, currentStage]);
+
   const savedAnswers = currentActivityState.answers || {};
 
   const isSubmitted = currentActivityState.submitted === true;

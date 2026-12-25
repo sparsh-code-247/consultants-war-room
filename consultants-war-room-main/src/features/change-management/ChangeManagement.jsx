@@ -5,6 +5,7 @@ import PageLayout from "../../components/layout/PageLayout";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import "./ChangeManagement.css";
 
+
 const QUESTIONS = [
   {
     id: "q1",
@@ -13,19 +14,19 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Set a firm implementation date and communicate that existing procedures will be replaced.",
+        text: "Set an implementation date and explain how the existing procedures will change.",
       },
       {
         id: "B",
-        text: "Offer an additional incentive to employees who agree to use the new system.",
+        text: "Offer additional incentives to employees who agree to adopt the new system.",
       },
       {
         id: "C",
-        text: "Understand their concerns and involve selected employees in testing the proposed workflow.",
+        text: "Understand employee concerns and involve selected staff in workflow testing.",
       },
       {
         id: "D",
-        text: "Ask warehouse managers to enforce the new process before discussing individual concerns.",
+        text: "Ask warehouse managers to enforce the new process before gathering feedback.",
       },
     ],
   },
@@ -36,19 +37,19 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Observe employees performing real tasks and identify where the system or workflow causes difficulty.",
+        text: "Observe employees completing real tasks and identify difficulties in the workflow.",
       },
       {
         id: "B",
-        text: "Repeat the same training session for all employees and extend its duration.",
+        text: "Repeat the existing training session and increase the total training duration.",
       },
       {
         id: "C",
-        text: "Restrict system access to employees who have completed an additional assessment.",
+        text: "Restrict system access until employees complete another formal assessment.",
       },
       {
         id: "D",
-        text: "Ask supervisors to record errors and address them during the monthly performance review.",
+        text: "Ask supervisors to record errors and discuss them during monthly reviews.",
       },
     ],
   },
@@ -59,7 +60,7 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Maintain the original rollout date and ask regional managers to manage operational pressure.",
+        text: "Maintain the original rollout date and ask managers to absorb the pressure.",
       },
       {
         id: "B",
@@ -67,11 +68,11 @@ const QUESTIONS = [
       },
       {
         id: "C",
-        text: "Introduce the system simultaneously across regions to avoid differences in operating procedures.",
+        text: "Introduce the system simultaneously across regions to standardise procedures.",
       },
       {
         id: "D",
-        text: "Sequence implementation around operational demand and arrange temporary support where required.",
+        text: "Sequence implementation around demand and provide temporary operational support.",
       },
     ],
   },
@@ -82,19 +83,19 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Proceed with the full rollout because delaying implementation may reduce project momentum.",
+        text: "Proceed with the full rollout and manage any disruption during implementation.",
       },
       {
         id: "B",
-        text: "Test the system in representative warehouses, review operational results and refine the rollout plan.",
+        text: "Test representative warehouses, review results and refine the rollout plan.",
       },
       {
         id: "C",
-        text: "Limit the first implementation to warehouses with the most experienced employees.",
+        text: "Start only with warehouses that have the most experienced employees.",
       },
       {
         id: "D",
-        text: "Allow each warehouse to decide independently when it is ready to introduce the system.",
+        text: "Allow individual warehouses to decide when they will introduce the system.",
       },
     ],
   },
@@ -105,19 +106,19 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Explain that the system is a management decision and that employees should focus on their assigned duties.",
+        text: "Explain the management decision and ask employees to follow their assigned duties.",
       },
       {
         id: "B",
-        text: "Offer short-term attendance incentives while the new system is being introduced.",
+        text: "Offer temporary attendance incentives while the new system is introduced.",
       },
       {
         id: "C",
-        text: "Clarify how roles may change, explain where human judgement remains necessary and provide relevant development opportunities.",
+        text: "Explain changing roles, clarify human responsibilities and provide development opportunities.",
       },
       {
         id: "D",
-        text: "Avoid discussing possible role changes until the system has been fully implemented.",
+        text: "Avoid discussing possible role changes until the system is fully implemented.",
       },
     ],
   },
@@ -128,7 +129,7 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Whether employees are completing the required number of system logins each day.",
+        text: "Whether employees are completing the required number of daily system logins.",
       },
       {
         id: "B",
@@ -140,7 +141,7 @@ const QUESTIONS = [
       },
       {
         id: "D",
-        text: "Whether system recommendations are being used appropriately and improving replenishment decisions.",
+        text: "Whether system recommendations are improving actual replenishment decisions.",
       },
     ],
   },
@@ -151,11 +152,11 @@ const QUESTIONS = [
     options: [
       {
         id: "A",
-        text: "Work with local managers to reinforce the new routines, review adoption barriers and follow up on operational outcomes.",
+        text: "Work with managers to reinforce routines, address adoption barriers and review outcomes.",
       },
       {
         id: "B",
-        text: "Increase the frequency of compliance checks and issue warnings for repeated non-adoption.",
+        text: "Increase compliance checks and issue warnings for repeated non-adoption.",
       },
       {
         id: "C",
@@ -163,7 +164,7 @@ const QUESTIONS = [
       },
       {
         id: "D",
-        text: "Transfer responsibility for adoption entirely to the technology vendor.",
+        text: "Transfer responsibility for employee adoption entirely to the technology vendor.",
       },
     ],
   },

@@ -1,4 +1,4 @@
-
+import { useEffect } from "react";
 import { useGame } from "./context/GameContext";
 import Welcome from "./features/welcome/Welcome";
 import TeamSetup from "./features/team-setup/TeamSetup";
@@ -59,6 +59,13 @@ function App() {
   const { gameState } = useGame();
 
   const currentScreen = gameState.navigation.currentScreen;
+  useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: "auto",
+  });
+}, [currentScreen]);
   const ScreenComponent = SCREEN_COMPONENTS[currentScreen];
 
   if (ScreenComponent) {

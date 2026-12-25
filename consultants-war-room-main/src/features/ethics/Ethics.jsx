@@ -6,24 +6,26 @@ import PrimaryButton from "../../components/common/PrimaryButton";
 import { useTimer } from "../../hooks/useTimer";
 import "./Ethics.css";
 
+
 const OPTIONS = [
   {
     id: "A",
-    text: "Accept the bonus and report the transformation as successful, since the project has already made substantial progress.",
+    text: "Accept the bonus and report the transformation as successful despite incomplete evidence.",
   },
   {
     id: "B",
-    text: "Decline the offer and report only verified findings, clearly distinguishing achieved results from outcomes that are still unconfirmed.",
+    text: "Decline the offer and report verified findings separately from unconfirmed outcomes.",
   },
   {
     id: "C",
-    text: "Leave the unverified results out of the report and focus only on the improvements that can already be demonstrated.",
+    text: "Exclude unverified results and present only the improvements already demonstrated.",
   },
   {
     id: "D",
-    text: "Adjust the performance indicators to reflect the intended outcomes, provided the management team believes those outcomes are achievable.",
+    text: "Revise performance indicators to reflect the outcomes management expects to achieve.",
   },
 ];
+
 
 function Ethics() {
   const { gameState, dispatch } = useGame();

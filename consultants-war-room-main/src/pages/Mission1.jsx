@@ -33,6 +33,7 @@ const specialisations = [
   },
 ];
 
+
 const clientManagementQuestions = [
   {
     id: "clientCommunication",
@@ -43,18 +44,18 @@ const clientManagementQuestions = [
     options: [
       {
         id: "promise",
-        label: "Promise a definite answer by the end of the meeting.",
-        description: "Give the client confidence by committing immediately.",
+        label: "Commit to a final explanation before reviewing the available evidence.",
+        description: "Provide immediate certainty despite the limited information.",
       },
       {
         id: "evidence",
-        label: "Explain what the evidence currently indicates and what needs validation.",
-        description: "Set expectations while maintaining analytical credibility.",
+        label: "Share preliminary findings and identify what still requires validation.",
+        description: "Communicate transparently without overstating conclusions.",
       },
       {
         id: "delay",
-        label: "Avoid giving an answer until all data has been analysed.",
-        description: "Do not communicate any preliminary findings.",
+        label: "Withhold all observations until the complete analysis is finished.",
+        description: "Avoid discussing findings before the investigation concludes.",
       },
     ],
   },
@@ -67,18 +68,18 @@ const clientManagementQuestions = [
     options: [
       {
         id: "accept",
-        label: "Accept every request to maintain a good relationship.",
-        description: "Expand the work without revisiting the original plan.",
+        label: "Include every new request without changing the existing engagement plan.",
+        description: "Accommodate the client without revisiting agreed deliverables.",
       },
       {
         id: "reject",
-        label: "Reject the additional requests and stick to the original scope.",
-        description: "Protect the timeline by refusing further work.",
+        label: "Decline all additional requests and continue with the agreed scope.",
+        description: "Protect the existing timeline without reviewing new priorities.",
       },
       {
         id: "clarify",
-        label: "Assess the requests, prioritise their value and agree on scope changes.",
-        description: "Discuss implications for deliverables, timeline and resources.",
+        label: "Assess the requests and agree on changes to scope and resources.",
+        description: "Discuss their value and implications for delivery.",
       },
     ],
   },
@@ -91,22 +92,23 @@ const clientManagementQuestions = [
     options: [
       {
         id: "remove",
-        label: "Remove the observation to avoid creating friction.",
-        description: "Keep the meeting positive and move on.",
+        label: "Remove the observation without conducting further validation.",
+        description: "Avoid disagreement by excluding the disputed finding.",
       },
       {
         id: "defend",
-        label: "Defend the observation as a final conclusion.",
-        description: "Stand by your team's initial interpretation.",
+        label: "Present the observation as final despite incomplete supporting evidence.",
+        description: "Maintain the original position without further review.",
       },
       {
         id: "validate",
-        label: "Recheck the evidence and discuss the conclusion transparently.",
-        description: "Separate verified facts from assumptions and revise if necessary.",
+        label: "Recheck the evidence and communicate the verified findings transparently.",
+        description: "Separate confirmed facts from assumptions and revise if needed.",
       },
     ],
   },
 ];
+
 
 const engagementOptions = [
   {

@@ -6,6 +6,7 @@ import PrimaryButton from "../../components/common/PrimaryButton";
 import { useTimer } from "../../hooks/useTimer";
 import "./SurpriseEvent.css";
 
+
 const EVENTS = {
   budgetShock: {
     title: "Budget Shock",
@@ -15,19 +16,19 @@ const EVENTS = {
     options: [
       {
         id: "A",
-        text: "Continue with the existing plan and request additional funding to cover the shortfall.",
+        text: "Maintain the existing plan and request additional funding to cover the shortfall.",
       },
       {
         id: "B",
-        text: "Reassess priorities, protect the highest-value initiatives and phase or defer lower-impact activities.",
+        text: "Protect high-value initiatives and phase or defer lower-impact activities.",
       },
       {
         id: "C",
-        text: "Reduce the budget allocated to every initiative proportionally.",
+        text: "Reduce the allocated budget for every initiative by the same proportion.",
       },
       {
         id: "D",
-        text: "Pause all initiatives until the original budget can be restored.",
+        text: "Pause the transformation until the original approved budget is restored.",
       },
     ],
   },
@@ -40,19 +41,19 @@ const EVENTS = {
     options: [
       {
         id: "A",
-        text: "Match the competitor's prices across all products to prevent customer losses.",
+        text: "Match competitor prices across all products to protect existing market share.",
       },
       {
         id: "B",
-        text: "Increase promotional spending while maintaining existing prices.",
+        text: "Increase promotional spending while maintaining the current pricing structure.",
       },
       {
         id: "C",
-        text: "Wait until the next quarterly results before making any changes.",
+        text: "Wait for quarterly results before deciding whether a competitive response is needed.",
       },
       {
         id: "D",
-        text: "Assess customer segments, margins and the competitive offer before developing a targeted response.",
+        text: "Assess customer segments and margins before developing a targeted pricing response.",
       },
     ],
   },
@@ -65,19 +66,19 @@ const EVENTS = {
     options: [
       {
         id: "A",
-        text: "Engage employees and managers, understand the resistance and develop a retention and operational continuity plan.",
+        text: "Engage employees, understand concerns and develop a retention and continuity plan.",
       },
       {
         id: "B",
-        text: "Accelerate recruitment to replace employees who may resign.",
+        text: "Accelerate recruitment to replace employees who may leave the organisation.",
       },
       {
         id: "C",
-        text: "Introduce temporary financial incentives to encourage employees to stay.",
+        text: "Offer temporary financial incentives to encourage employees to remain.",
       },
       {
         id: "D",
-        text: "Delay all technology changes until employee concerns disappear.",
+        text: "Delay technology changes until employees become comfortable with the proposal.",
       },
     ],
   },
@@ -90,23 +91,24 @@ const EVENTS = {
     options: [
       {
         id: "A",
-        text: "Defend the original recommendation and insist that the CEO follow the proposed strategy.",
+        text: "Defend the original recommendation and request approval for immediate implementation.",
       },
       {
         id: "B",
-        text: "Withdraw the recommendation and follow the CEO's preferred direction.",
+        text: "Withdraw the recommendation and adopt the CEO's preferred approach.",
       },
       {
         id: "C",
-        text: "Understand the CEO's concerns, revisit the evidence and present alternative approaches with their respective trade-offs.",
+        text: "Review the evidence and present alternative approaches with their respective trade-offs.",
       },
       {
         id: "D",
-        text: "Escalate the disagreement to other senior leaders immediately.",
+        text: "Escalate the disagreement to other senior leaders for an immediate decision.",
       },
     ],
   },
 };
+
 
 const EVENT_IDS = Object.keys(EVENTS);
 
